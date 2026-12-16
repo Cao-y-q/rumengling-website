@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卧薪尝胆 · 如梦令古典诗词文化</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <style>
+    .dv-wrap{max-width:1000px;margin:0 auto;padding:0 20px;}
+    .dv-hero{position:relative;margin:24px auto 28px;max-width:1180px;border-radius:14px;overflow:hidden;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 48px;color:#f7f1dd;box-shadow:0 8px 28px rgba(58,46,31,.22);}
+    .dv-hero .era-tag{display:inline-block;align-self:flex-start;font-size:13px;letter-spacing:3px;color:#f7f1dd;border:1px solid rgba(247,241,221,.65);border-radius:4px;padding:4px 14px;margin-bottom:16px;background:rgba(58,46,31,.25);}
+    .dv-hero h1{font-size:44px;letter-spacing:10px;font-weight:500;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.4);}
+    .dv-hero .verse{font-size:17px;letter-spacing:3px;color:rgba(247,241,221,.95);margin:0;}
+    .dv-card{background:#fff;border-radius:12px;padding:34px 38px;margin-bottom:24px;box-shadow:0 4px 16px rgba(58,46,31,.12);}
+    .dv-card-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+    .dv-icon{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b08d4f;background:rgba(176,141,79,.12);border:1px solid #b08d4f;}
+    .dv-card-head h2{font-size:22px;letter-spacing:4px;font-weight:500;color:#b08d4f;margin:0;}
+    .dv-meta{display:flex;flex-wrap:wrap;gap:10px 34px;background:#f2ecdb;border-radius:8px;padding:16px 20px;margin-bottom:16px;}
+    .dv-meta .item{font-size:14px;color:#6b5a42;}
+    .dv-meta .item strong{color:#b08d4f;font-weight:500;margin-right:6px;}
+    .dv-card p{font-size:15.5px;line-height:2.1;color:#5a4a33;margin:0 0 14px;text-indent:2em;}
+    .dv-card p:last-child{margin-bottom:0;}
+    .dv-quote{background:#f2ecdb;border-left:3px solid #b08d4f;border-radius:0 8px 8px 0;padding:20px 24px;font-size:16px;line-height:2;color:#3a2e1f;text-indent:0;}
+    .dv-quote .src{display:block;margin-top:10px;font-size:13px;color:#6b5a42;text-align:right;}
+    .dv-nav{display:flex;gap:16px;max-width:1000px;margin:10px auto 60px;padding:0 20px;}
+    .dv-nav a{flex:1;background:#fff;border-radius:10px;padding:18px 22px;box-shadow:0 4px 14px rgba(58,46,31,.12);transition:transform .3s,box-shadow .3s;text-decoration:none;color:inherit;}
+    .dv-nav a:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(58,46,31,.25);}
+    .dv-nav .dir{font-size:12px;letter-spacing:2px;color:#b08d4f;}
+    .dv-nav .nav-title{font-size:17px;color:#3a2e1f;margin-top:6px;letter-spacing:2px;}
+    .dv-nav .nav-back{flex:0 0 auto;text-align:center;}
+    @media(max-width:760px){
+      .dv-hero{padding:38px 24px;min-height:220px;}
+      .dv-hero h1{font-size:30px;letter-spacing:6px;}
+      .dv-card{padding:24px 20px;}
+      .dv-nav{flex-wrap:wrap;}
+      .dv-nav a{flex:1 1 100%;}
+    }
+  </style>
+
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="./index.html">首页</a></li>
+        <li class="nav-item"><a href="./find.html">发现</a></li>
+        <li class="nav-item"><a href="./poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="#">中华典籍</a></li>
+        <li class="nav-item active"><a href="./history.html">诗词故事</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="请输入诗词" />
+        <button type="button" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+
+  <!-- ============ 详情头图（古画横幅） ============ -->
+  <section class="dv-hero" style="background:linear-gradient(180deg,rgba(58,46,31,.35),rgba(58,46,31,.78)),url('images/story.jpg') center / cover no-repeat;">
+    <span class="era-tag">春秋</span>
+    <h1>卧薪尝胆</h1>
+    <p class="verse">苦心人，天不负，卧薪尝胆，三千越甲可吞吴。</p>
+  </section>
+
+  <main class="dv-wrap">
+
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.6" fill="currentColor"/></svg></span>
+        <h2>故事概览</h2>
+      </div>
+      <div class="dv-meta"><span class="item"><strong>时代</strong>春秋末年（约公元前 494—前 473 年）</span><span class="item"><strong>主要人物</strong>越王勾践、吴王夫差、范蠡、文种</span><span class="item"><strong>文献出处</strong>《史记·越王勾践世家》</span></div><p>春秋末年，吴越两国争霸。越王勾践兵败于夫椒，被困会稽山，忍辱求和，入吴为奴三年。归国之后，他苦身焦思，卧薪尝胆，十年生聚、十年教训，终於趁着吴国内乱，举兵灭吴，一雪前耻，成为春秋末年的一代霸主。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/><path d="M8 13h8M8 16h5"/></svg></span>
+        <h2>故事经过</h2>
+      </div>
+      <p>公元前 494 年，吴王夫差为报父仇，大败越兵。勾践率五千甲士退守会稽山，陷入绝境。他听从范蠡、文种之计，卑辞厚礼向吴国求和，自己携夫人入吴为奴，为夫差驾车养马，忍辱三年，才得以归国。</p><p>归国之后，勾践唯恐安逸消磨了志气，于是“苦身焦思，置胆于坐，坐卧即仰胆，饮食亦尝胆”。他把苦胆悬于座旁，坐卧、饮食之时都要尝一尝苦味，时时提醒自己勿忘会稽之耻。他亲自耕作，夫人织布，节衣缩食，任用范蠡治军、文种理政，十年生聚，十年教训，国力日渐强盛。</p><p>后来吴王夫差北上黄池会盟，国内空虚。勾践趁机率师伐吴，连败吴军，最终围困吴都。公元前 473 年，吴国灭亡，夫差自刎，勾践终于洗刷了会稽之耻，会盟诸侯，称霸一方。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c0-4 2-7 6-8l.6 1.6C9.4 9.8 8 11.4 8 13h3v6H5v-4z"/><path d="M13 15c0-4 2-7 6-8l.6 1.6c-2.2 1.2-3.6 2.8-3.6 4.4H19v6h-6v-4z"/></svg></span>
+        <h2>原文出处</h2>
+      </div>
+      <div class="dv-quote">越王勾践反国，乃苦身焦思，置胆于坐，坐卧即仰胆，饮食亦尝胆也。曰：“女忘会稽之耻邪？”<span class="src">——《史记·越王勾践世家》</span></div>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 11l8 4 8-4"/><path d="M4 15l8 4 8-4"/></svg></span>
+        <h2>后世启示</h2>
+      </div>
+      <p>“卧薪尝胆”后来成为形容人忍辱负重、发愤图强的经典成语。它告诉我们：一时的失败并不可怕，可怕的是丧失志气。身处逆境之时，唯有刻苦自励、念念不忘目标，才能在隐忍中积蓄力量，最终转败为胜。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3-5 3 1.4-5.8L4 9.3l5.8-.7L12 3z"/></svg></span>
+        <h2>相关名句</h2>
+      </div>
+      <div class="dv-quote">有志者，事竟成，破釜沉舟，百二秦关终属楚；<br />苦心人，天不负，卧薪尝胆，三千越甲可吞吴。<span class="src">——蒲松龄自勉联（后世传诵）</span></div>
+    </div>
+  </main>
+
+  <!-- 上一篇 / 返回 / 下一篇 -->
+  <nav class="dv-nav">
+    <a href="./yangguan-sandie.html">
+      <span class="dir">‹ 上一篇</span>
+      <div class="nav-title">阳关三叠</div>
+    </a>
+    <a href="./history.html" class="nav-back">
+      <span class="dir">返回列表</span>
+      <div class="nav-title">历史故事</div>
+    </a>
+    <a href="./duiniu-qintan.html">
+      <span class="dir">下一篇 ›</span>
+      <div class="nav-title">对牛弹琴</div>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <p>如梦令 · 传承中华古典诗词文化</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

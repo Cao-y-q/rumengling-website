@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旅夜书怀 · 如梦令古典诗词文化</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .poet-wrap{max-width:1000px;margin:0 auto;padding:0 20px;}
+
+    /* 诗题卡片（原文） */
+    .pv-poem{position:relative;margin:24px auto 28px;max-width:1180px;border-radius:14px;overflow:hidden;padding:56px 48px 48px;color:#f7f1dd;box-shadow:0 8px 28px rgba(58,46,31,.22);}
+    .pv-poem .era-tag{display:inline-block;font-size:13px;letter-spacing:3px;color:#f7f1dd;border:1px solid rgba(247,241,221,.65);border-radius:4px;padding:4px 14px;margin-bottom:18px;background:rgba(58,46,31,.25);}
+    .pv-poem h1{font-size:40px;letter-spacing:8px;font-weight:500;margin:0 0 8px;text-shadow:0 2px 10px rgba(0,0,0,.4);}
+    .pv-poem .author{font-size:15px;letter-spacing:2px;color:rgba(247,241,221,.9);margin:0 0 26px;}
+    .pv-poem .verse{font-size:19px;line-height:2.3;letter-spacing:3px;text-indent:0;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35);}
+    .pv-poem .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+    .pv-poem .tools span{font-size:13px;letter-spacing:2px;color:#f7f1dd;border:1px solid rgba(247,241,221,.55);border-radius:20px;padding:5px 16px;background:rgba(58,46,31,.22);}
+
+    /* 分块卡片：注释 / 译文 / 赏析 */
+    .pv-card{background:#fff;border-radius:12px;padding:34px 38px;margin-bottom:24px;box-shadow:0 4px 16px rgba(58,46,31,.12);}
+    .pv-card-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+    .pv-icon{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b08d4f;background:rgba(176,141,79,.12);border:1px solid #b08d4f;}
+    .pv-card-head h2{font-size:22px;letter-spacing:4px;font-weight:500;color:#b08d4f;margin:0;}
+    .pv-card p{font-size:15.5px;line-height:2.1;color:#5a4a33;margin:0 0 14px;text-indent:2em;}
+    .pv-card p:last-child{margin-bottom:0;}
+    .pv-note{margin:0 0 12px;padding-left:14px;border-left:2px solid #d8c9a3;}
+    .pv-note b{color:#b08d4f;font-weight:500;}
+    .pv-trans{background:#f2ecdb;border-left:3px solid #b08d4f;border-radius:0 8px 8px 0;padding:20px 24px;font-size:16px;line-height:2.1;color:#3a2e1f;}
+    .pv-quote{background:#f2ecdb;border-left:3px solid #b08d4f;border-radius:0 8px 8px 0;padding:20px 24px;font-size:16px;line-height:2;color:#3a2e1f;}
+    .pv-quote .src{display:block;margin-top:10px;font-size:13px;color:#6b5a42;text-align:right;}
+
+    /* 视频播放器：居中，16:9，与诗题卡协调 */
+    .pv-video{max-width:960px;margin:28px auto 12px;padding:0 20px;}
+    .pv-player{width:100%;aspect-ratio:16/9;border-radius:14px;object-fit:cover;display:block;box-shadow:0 8px 28px rgba(58,46,31,.22);background:#1f1812;}
+    .pv-video-empty{width:100%;aspect-ratio:16/9;border:2px dashed #d4b876;border-radius:14px;background:linear-gradient(180deg,#f4eed9,#ece1c2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#9c8863;font-size:14px;letter-spacing:2px;}
+
+    @media(max-width:760px){
+      .pv-poem{padding:38px 24px;}
+      .pv-poem h1{font-size:30px;letter-spacing:5px;}
+      .pv-card{padding:24px 20px;}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="./index.html">首页</a></li>
+        <li class="nav-item"><a href="./find.html">发现</a></li>
+        <li class="nav-item active"><a href="./poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="#">中华典籍</a></li>
+        <li class="nav-item"><a href="./history.html">诗词故事</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="请输入诗词" />
+        <button type="button" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+  <!-- ============ 顶部视频介绍区 ============ -->
+  <section class="pv-video">
+    <video class="pv-player" controls playsinline preload="metadata"
+           src="vedios/liye-shuhuai.mp4"
+           poster="images/rec_linquan.jpg"
+           onerror="var e=this.error;var msg=!e?'文件未找到':(e.code===2?'网络/文件读取失败':(e.code===3?'视频解码中断':(e.code===4?'视频格式不支持，请转成 H.264 编码的 mp4':'加载失败')));this.style.display='none';var f=document.getElementById('ly-video-fallback');f.style.display='flex';f.querySelector('.fb-msg').textContent='错误：'+msg+'（audio/liye-shuhuai.mp4）';"></video>
+    <div id="ly-video-fallback" class="pv-video-empty" style="display:none;">
+      <div>视频区域 · 待嵌入</div>
+      <div class="fb-msg" style="font-size:12.5px;letter-spacing:2px;">请将视频放到 audio/liye-shuhuai.mp4</div>
+    </div>
+  </section>
+
+  <!-- ============ 诗题与原文 ============ -->
+  <section class="pv-poem" style="background:linear-gradient(180deg,rgba(58,46,31,.30),rgba(58,46,31,.72)),url('images/shuhuai.jpg') center / cover no-repeat;">
+    <span class="era-tag">唐代 · 五言律诗</span>
+    <h1>旅夜书怀</h1>
+    <p class="author">杜甫</p>
+    <p class="verse">
+      细草微风岸，危樯独夜舟。<br/>
+      星垂平野阔，月涌大江流。<br/>
+      名岂文章著，官应老病休。<br/>
+      飘飘何所似，天地一沙鸥。
+    </p>
+    <div class="tools"><span>注释</span><span>译文</span><span>赏析</span><span>名句</span><span>点评</span></div>
+  </section>
+
+  <main class="poet-wrap">
+
+    <!-- 注释 -->
+    <div class="pv-card">
+      <div class="pv-card-head">
+        <span class="pv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.6" fill="currentColor"/></svg></span>
+        <h2>注释</h2>
+      </div>
+      <div class="pv-note"><b>岸：</b>江岸。</div>
+      <div class="pv-note"><b>危樯（wéi qiáng）：</b>高高的船桅杆。危，高。</div>
+      <div class="pv-note"><b>独夜舟：</b>孤零零地停泊在夜色中的船。</div>
+      <div class="pv-note"><b>星垂平野阔：</b>星空低垂，平野显得格外辽阔。垂，低垂。</div>
+      <div class="pv-note"><b>月涌大江流：</b>月光随波涌动，大江滚滚东流。</div>
+      <div class="pv-note"><b>名岂文章著：</b>我的名声哪里是因为文章而显著。岂，哪里。</div>
+      <div class="pv-note"><b>官应老病休：</b>做官倒应该因年老多病而罢休。休，退职。</div>
+      <div class="pv-note"><b>飘飘：</b>飞翔的样子，这里形容自己漂泊无依。</div>
+      <div class="pv-note"><b>沙鸥：</b>水鸟，栖息于沙洲，常借以喻漂泊之人。</div>
+    </div>
+
+    <!-- 译文 -->
+    <div class="pv-card">
+      <div class="pv-card-head">
+        <span class="pv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/><path d="M8 13h8M8 16h5"/></svg></span>
+        <h2>译文</h2>
+      </div>
+      <div class="pv-trans">
+        微风吹拂着江岸的细草，那立着高高桅杆的小船在夜里孤零地停泊着。<br/>
+        星星垂在天边，平野显得格外宽阔；月光随波涌动，大江滚滚东流。<br/>
+        我难道是因为文章而扬名？做官倒应该因年老多病而退隐。<br/>
+        如今我飘零漂泊，像什么呢？就像那天地之间一只孤独的沙鸥。
+      </div>
+    </div>
+
+    <!-- 赏析 -->
+    <div class="pv-card">
+      <div class="pv-card-head">
+        <span class="pv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3-5 3 1.4-5.8L4 9.3l5.8-.7L12 3z"/></svg></span>
+        <h2>赏析</h2>
+      </div>
+      <p>这首诗是杜甫乘舟出川、夜泊江岸时所作。前四句写景，由近及远：细草、危樯是近景，星垂平野、月涌江流是远景，一近一远之间，把天地的阔大与孤舟的渺小对照得格外鲜明。</p>
+      <p>“星垂平野阔，月涌大江流”是千古名句，以星之低垂、月之奔涌，写出原野的广袤与大江的气势，景中藏着诗人胸中的苍茫。后四句由景入情，自抒怀抱：名非文章所著、官因老病而休，语含不平，却出之以旷达。</p>
+      <p>结句“飘飘何所似，天地一沙鸥”，以沙鸥自比，把漂泊无依的身世之叹，置于辽阔天地之间，孤寂而不失风骨，正是杜诗沉郁顿挫的典型。</p>
+      <div class="pv-quote">星垂平野阔，月涌大江流。<span class="src">——杜甫《旅夜书怀》</span></div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>如梦令 · 传承中华古典诗词文化</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

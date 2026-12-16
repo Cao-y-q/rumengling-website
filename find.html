@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发现 · 如梦令古典诗词文化</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ 顶部导航区 ============ -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="index.html">首页</a></li>
+        <li class="nav-item active"><a href="find.html">发现</a></li>
+        <li class="nav-item"><a href="poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="classics.html">中华典籍</a></li>
+        <li class="nav-item"><a href="history.html">诗词故事</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="请输入诗词" />
+        <button type="button" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+  <!-- ============ 发现页头图 ============ -->
+  <section class="find-hero">
+    <h1>发现 · 江山入诗</h1>
+    <p>行到水穷处，坐看云起时。于青绿山川与笔墨行间，寻访散落千年的诗句、名画与故事。</p>
+  </section>
+
+  <!-- ============ 推荐发现 ============ -->
+  <div class="section-title">
+    <h2>精选推荐</h2>
+  </div>
+
+  <main class="find-grid">
+    <a href="qianli.html" class="find-card">
+      <div class="cover c1"></div>
+      <div class="body">
+        <h3>千里江山图</h3>
+        <p>北宋王希孟十八岁所作，大青绿山水巅峰。层峦叠嶂，江河浩渺，于咫尺之间藏千里之趣。</p>
+        <span class="tag">历史名画</span>
+      </div>
+    </a>
+
+    <a href="jiangshan.html" class="find-card">
+      <div class="cover c2"></div>
+      <div class="body">
+        <h3>江山秋色图</h3>
+        <p>宋代青绿山水长卷，村舍松林点缀其间，秋意温润，笔墨秀润，见山川烟火之气。</p>
+        <span class="tag">青绿山水</span>
+      </div>
+    </a>
+
+    <a href="qunfeng.html" class="find-card">
+      <div class="cover c3"></div>
+      <div class="body">
+        <h3>群峰竞秀</h3>
+        <p>峰峦争雄兢秀，石青石绿层层叠加，色泽浓丽而不媚俗，尽显宋人山水中的气象万千。</p>
+        <span class="tag">名画赏析</span>
+      </div>
+    </a>
+  </main>
+
+  <footer class="site-footer">
+    <p>如梦令 · 传承中华古典诗词文化</p>
+  </footer>
+
+  <script src="script.js"></script>
+ <!-- 联系方式 -->
+                <section class="footer-col">
+                    <h3 class="footer-title">联系方式</h3>
+                    <ul class="contact-list">
+                        <li class="contact-item">
+                            <span class="contact-label">邮箱</span>
+                            <a href="mailto:rumengling@example.com" class="contact-value" data-copy="rumengling@example.com">rumengling@example.com</a>
+                        </li>
+                        <li class="contact-item">
+                            <span class="contact-label">电话</span>
+                            <span class="contact-value">028-0000-0000</span>
+                        </li>
+                        <li class="contact-item">
+                            <span class="contact-label">地址</span>
+                            <span class="contact-value">四川省成都市 · 诗词文化工作室</span>
+                        </li>
+                        <li class="contact-item">
+                            <span class="contact-label">合作</span>
+                            <span class="contact-value">内容投稿与合作请邮件联系</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 版权声明 -->
+                <section class="footer-col">
+                    <h3 class="footer-title">版权声明</h3>
+                    <p class="copyright-text">
+                        本站为课程实践作品，所收录古典诗词原文属于公有领域；注释、译文与鉴赏内容版权归本站所有，未经许可不得转载或用于商业用途。
+                    </p>
+                    <p class="copyright-text">
+                        如涉及内容侵权，请通过联系方式告知，我们将在核实后及时处理。
+                    </p>
+                </section>
+
+            </div>
+
+            <!-- 底部版权条 -->
+            <div class="footer-bottom">
+                <p class="footer-copy">
+                    <span>©</span>
+                    <span id="copyrightYear">2026</span>
+                    <span>如梦令 · 古典诗词文化网站 版权所有</span>
+                </p>
+                <p class="footer-record">
+                    <span>蜀ICP备XXXXXXXX号-X</span>
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 回到顶部 -->
+    <button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+    <!-- 轻提示 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

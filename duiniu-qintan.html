@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>对牛弹琴 · 如梦令古典诗词文化</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <style>
+    .dv-wrap{max-width:1000px;margin:0 auto;padding:0 20px;}
+    .dv-hero{position:relative;margin:24px auto 28px;max-width:1180px;border-radius:14px;overflow:hidden;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 48px;color:#f7f1dd;box-shadow:0 8px 28px rgba(58,46,31,.22);}
+    .dv-hero .era-tag{display:inline-block;align-self:flex-start;font-size:13px;letter-spacing:3px;color:#f7f1dd;border:1px solid rgba(247,241,221,.65);border-radius:4px;padding:4px 14px;margin-bottom:16px;background:rgba(58,46,31,.25);}
+    .dv-hero h1{font-size:44px;letter-spacing:10px;font-weight:500;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.4);}
+    .dv-hero .verse{font-size:17px;letter-spacing:3px;color:rgba(247,241,221,.95);margin:0;}
+    .dv-card{background:#fff;border-radius:12px;padding:34px 38px;margin-bottom:24px;box-shadow:0 4px 16px rgba(58,46,31,.12);}
+    .dv-card-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+    .dv-icon{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b08d4f;background:rgba(176,141,79,.12);border:1px solid #b08d4f;}
+    .dv-card-head h2{font-size:22px;letter-spacing:4px;font-weight:500;color:#b08d4f;margin:0;}
+    .dv-meta{display:flex;flex-wrap:wrap;gap:10px 34px;background:#f2ecdb;border-radius:8px;padding:16px 20px;margin-bottom:16px;}
+    .dv-meta .item{font-size:14px;color:#6b5a42;}
+    .dv-meta .item strong{color:#b08d4f;font-weight:500;margin-right:6px;}
+    .dv-card p{font-size:15.5px;line-height:2.1;color:#5a4a33;margin:0 0 14px;text-indent:2em;}
+    .dv-card p:last-child{margin-bottom:0;}
+    .dv-quote{background:#f2ecdb;border-left:3px solid #b08d4f;border-radius:0 8px 8px 0;padding:20px 24px;font-size:16px;line-height:2;color:#3a2e1f;text-indent:0;}
+    .dv-quote .src{display:block;margin-top:10px;font-size:13px;color:#6b5a42;text-align:right;}
+    .dv-nav{display:flex;gap:16px;max-width:1000px;margin:10px auto 60px;padding:0 20px;}
+    .dv-nav a{flex:1;background:#fff;border-radius:10px;padding:18px 22px;box-shadow:0 4px 14px rgba(58,46,31,.12);transition:transform .3s,box-shadow .3s;text-decoration:none;color:inherit;}
+    .dv-nav a:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(58,46,31,.25);}
+    .dv-nav .dir{font-size:12px;letter-spacing:2px;color:#b08d4f;}
+    .dv-nav .nav-title{font-size:17px;color:#3a2e1f;margin-top:6px;letter-spacing:2px;}
+    .dv-nav .nav-back{flex:0 0 auto;text-align:center;}
+    @media(max-width:760px){
+      .dv-hero{padding:38px 24px;min-height:220px;}
+      .dv-hero h1{font-size:30px;letter-spacing:6px;}
+      .dv-card{padding:24px 20px;}
+      .dv-nav{flex-wrap:wrap;}
+      .dv-nav a{flex:1 1 100%;}
+    }
+  </style>
+
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="./index.html">首页</a></li>
+        <li class="nav-item"><a href="./find.html">发现</a></li>
+        <li class="nav-item"><a href="./poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="#">中华典籍</a></li>
+        <li class="nav-item active"><a href="./history.html">诗词故事</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="请输入诗词" />
+        <button type="button" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+
+  <!-- ============ 详情头图（古画横幅） ============ -->
+  <section class="dv-hero" style="background:linear-gradient(180deg,rgba(58,46,31,.35),rgba(58,46,31,.78)),url('images/rec_linquan.jpg') center / cover no-repeat;">
+    <span class="era-tag">战国</span>
+    <h1>对牛弹琴</h1>
+    <p class="verse">公明仪为牛弹清角之操，伏食如故。非牛不闻，不合其耳矣。</p>
+  </section>
+
+  <main class="dv-wrap">
+
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.6" fill="currentColor"/></svg></span>
+        <h2>故事概览</h2>
+      </div>
+      <div class="dv-meta"><span class="item"><strong>时代</strong>战国</span><span class="item"><strong>主要人物</strong>音乐家公明仪</span><span class="item"><strong>文献出处</strong>汉·牟融《理惑论》</span></div><p>战国时期，音乐家公明仪对着一头牛弹奏高雅的清角之曲，牛却依旧低头吃草，毫无反应。并非牛听不见琴声，而是这样的曲调不合它的耳朵。后人遂用“对牛弹琴”比喻对不懂道理的人讲道理，白费口舌，也讽刺说话不看对象。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/><path d="M8 13h8M8 16h5"/></svg></span>
+        <h2>故事经过</h2>
+      </div>
+      <p>相传战国时，音乐家公明仪琴艺高超。一日，他看见一头牛在草地上低头吃草，便对着牛弹奏了一首高雅动听的“清角之操”。琴声悠扬，可牛却像没有听见一样，只顾低头吃草，不曾抬头。</p><p>公明仪并不气馁，他换了一支曲子，模仿蚊子、小牛犊的叫声弹奏起来。牛一听，立刻摇着尾巴，竖起耳朵，显出留心倾听的样子。原来不是牛听不见，而是高雅的曲调本就不合牛的耳朵。</p><p>这个故事本意并非讥笑牛，而是说明：说话、做事要看对象，对不懂的人讲高深的道理，如同对牛弹琴，难以收效。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c0-4 2-7 6-8l.6 1.6C9.4 9.8 8 11.4 8 13h3v6H5v-4z"/><path d="M13 15c0-4 2-7 6-8l.6 1.6c-2.2 1.2-3.6 2.8-3.6 4.4H19v6h-6v-4z"/></svg></span>
+        <h2>原文出处</h2>
+      </div>
+      <div class="dv-quote">公明仪为牛弹清角之操，伏食如故。非牛不闻，不合其耳矣。转为蚊虻之声、孤犊之鸣，即掉尾奋耳，蹀躞而听。<span class="src">——汉·牟融《理惑论》</span></div>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 11l8 4 8-4"/><path d="M4 15l8 4 8-4"/></svg></span>
+        <h2>后世启示</h2>
+      </div>
+      <p>“对牛弹琴”今天多作贬义，讥笑讲话不看对象、白费口舌。它提醒我们：与人沟通要因人而异、因材施教，向不理解的人强行灌输高深道理，只会徒劳无功。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3-5 3 1.4-5.8L4 9.3l5.8-.7L12 3z"/></svg></span>
+        <h2>成语释义</h2>
+      </div>
+      <div class="dv-quote">对牛弹琴：比喻对不懂道理的人讲道理，或对外行人说内行话，白费口舌；也讥讽说话不看对象。<span class="src">——《现代汉语词典》</span></div>
+    </div>
+  </main>
+
+  <!-- 上一篇 / 返回 / 下一篇 -->
+  <nav class="dv-nav">
+    <a href="./woxin-changdan.html">
+      <span class="dir">‹ 上一篇</span>
+      <div class="nav-title">卧薪尝胆</div>
+    </a>
+    <a href="./history.html" class="nav-back">
+      <span class="dir">返回列表</span>
+      <div class="nav-title">历史故事</div>
+    </a>
+    <a href="./zhaojun-chusai.html">
+      <span class="dir">下一篇 ›</span>
+      <div class="nav-title">昭君出塞</div>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <p>如梦令 · 传承中华古典诗词文化</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

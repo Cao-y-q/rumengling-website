@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兵谏 · 如梦令古典诗词文化</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <style>
+    .dv-wrap{max-width:1000px;margin:0 auto;padding:0 20px;}
+    .dv-hero{position:relative;margin:24px auto 28px;max-width:1180px;border-radius:14px;overflow:hidden;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 48px;color:#f7f1dd;box-shadow:0 8px 28px rgba(58,46,31,.22);}
+    .dv-hero .era-tag{display:inline-block;align-self:flex-start;font-size:13px;letter-spacing:3px;color:#f7f1dd;border:1px solid rgba(247,241,221,.65);border-radius:4px;padding:4px 14px;margin-bottom:16px;background:rgba(58,46,31,.25);}
+    .dv-hero h1{font-size:44px;letter-spacing:10px;font-weight:500;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.4);}
+    .dv-hero .verse{font-size:17px;letter-spacing:3px;color:rgba(247,241,221,.95);margin:0;}
+    .dv-card{background:#fff;border-radius:12px;padding:34px 38px;margin-bottom:24px;box-shadow:0 4px 16px rgba(58,46,31,.12);}
+    .dv-card-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+    .dv-icon{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b08d4f;background:rgba(176,141,79,.12);border:1px solid #b08d4f;}
+    .dv-card-head h2{font-size:22px;letter-spacing:4px;font-weight:500;color:#b08d4f;margin:0;}
+    .dv-meta{display:flex;flex-wrap:wrap;gap:10px 34px;background:#f2ecdb;border-radius:8px;padding:16px 20px;margin-bottom:16px;}
+    .dv-meta .item{font-size:14px;color:#6b5a42;}
+    .dv-meta .item strong{color:#b08d4f;font-weight:500;margin-right:6px;}
+    .dv-card p{font-size:15.5px;line-height:2.1;color:#5a4a33;margin:0 0 14px;text-indent:2em;}
+    .dv-card p:last-child{margin-bottom:0;}
+    .dv-quote{background:#f2ecdb;border-left:3px solid #b08d4f;border-radius:0 8px 8px 0;padding:20px 24px;font-size:16px;line-height:2;color:#3a2e1f;text-indent:0;}
+    .dv-quote .src{display:block;margin-top:10px;font-size:13px;color:#6b5a42;text-align:right;}
+    .dv-nav{display:flex;gap:16px;max-width:1000px;margin:10px auto 60px;padding:0 20px;}
+    .dv-nav a{flex:1;background:#fff;border-radius:10px;padding:18px 22px;box-shadow:0 4px 14px rgba(58,46,31,.12);transition:transform .3s,box-shadow .3s;text-decoration:none;color:inherit;}
+    .dv-nav a:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(58,46,31,.25);}
+    .dv-nav .dir{font-size:12px;letter-spacing:2px;color:#b08d4f;}
+    .dv-nav .nav-title{font-size:17px;color:#3a2e1f;margin-top:6px;letter-spacing:2px;}
+    .dv-nav .nav-back{flex:0 0 auto;text-align:center;}
+    @media(max-width:760px){
+      .dv-hero{padding:38px 24px;min-height:220px;}
+      .dv-hero h1{font-size:30px;letter-spacing:6px;}
+      .dv-card{padding:24px 20px;}
+      .dv-nav{flex-wrap:wrap;}
+      .dv-nav a{flex:1 1 100%;}
+    }
+  </style>
+
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="./index.html">首页</a></li>
+        <li class="nav-item"><a href="./find.html">发现</a></li>
+        <li class="nav-item"><a href="./poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="#">中华典籍</a></li>
+        <li class="nav-item active"><a href="./history.html">诗词故事</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="请输入诗词" />
+        <button type="button" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+
+  <!-- ============ 详情头图（古画横幅） ============ -->
+  <section class="dv-hero" style="background:linear-gradient(180deg,rgba(58,46,31,.35),rgba(58,46,31,.78)),url('images/song.jpg') center / cover no-repeat;">
+    <span class="era-tag">宋代</span>
+    <h1>兵谏</h1>
+    <p class="verse">将帅以兵事劝谏，为天下苍生而争。</p>
+  </section>
+
+  <main class="dv-wrap">
+
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.6" fill="currentColor"/></svg></span>
+        <h2>故事概览</h2>
+      </div>
+      <div class="dv-meta"><span class="item"><strong>时代</strong>北宋景德元年（1004 年）</span><span class="item"><strong>主要人物</strong>宰相寇准、宋真宗赵恒、辽萧太后</span><span class="item"><strong>文献出处</strong>《宋史·寇准传》</span></div><p>北宋景德元年，辽军大举南下，直逼黄河岸边。朝中震动，大臣多主张迁都避敌。宰相寇准力排众议，坚请宋真宗御驾亲征。真宗渡河登澶州北城，宋军士气大振，最终与辽订立“澶渊之盟”，换得宋辽百余年的边境安宁。这正是将帅以兵事直谏、为天下苍生而争的一段佳话。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/><path d="M8 13h8M8 16h5"/></svg></span>
+        <h2>故事经过</h2>
+      </div>
+      <p>公元 1004 年，辽萧太后与辽圣宗率大军南下，一路打到黄河北岸的澶州，消息传到汴京，朝野震动。有人建议迁都金陵，有人主张逃往成都，宋真宗犹豫不决。</p><p>宰相寇准力排众议，坚决反对迁都。他对真宗说：“陛下唯可进尺，不可退寸。”他力劝真宗御驾亲征，亲临前线以鼓舞士气。真宗起初畏惧，在寇准的坚持与安排下，终于渡过黄河，登上澶州北城的城楼。</p><p>宋军望见皇帝的黄龙大旗，士气大振，高呼万岁，声闻数十里。辽军主将挞览被宋军伏弩射杀，辽军受挫。双方遂订立“澶渊之盟”，约为兄弟之国，此后宋辽之间百余年不再有大规模战事，边境百姓得以安居乐业。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c0-4 2-7 6-8l.6 1.6C9.4 9.8 8 11.4 8 13h3v6H5v-4z"/><path d="M13 15c0-4 2-7 6-8l.6 1.6c-2.2 1.2-3.6 2.8-3.6 4.4H19v6h-6v-4z"/></svg></span>
+        <h2>原文出处</h2>
+      </div>
+      <div class="dv-quote">契丹入寇，急书一夕凡五至，准不发，饮笑自如。明日，同列以闻，帝大骇，以问准。准曰：“陛下欲了此，不过五日尔。”因请帝幸澶州。同列惧，欲退，准止之，令候驾起。帝难之，欲还内。准曰：“陛下入则臣不得见，大事去矣，请毋还而行。”<span class="src">——《宋史·寇准传》（节选）</span></div>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 11l8 4 8-4"/><path d="M4 15l8 4 8-4"/></svg></span>
+        <h2>后世启示</h2>
+      </div>
+      <p>寇准身为将帅宰辅，在国家危亡之际不避嫌疑、直言敢谏，以一身担当力挽狂澜。所谓“兵谏”，并非以武力胁迫君主，而是以兵事大局为重，直言劝谏，为天下苍生争一个安定的局面。这种以国事为先、敢担大任的风骨，为后世所景仰。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3-5 3 1.4-5.8L4 9.3l5.8-.7L12 3z"/></svg></span>
+        <h2>相关名句</h2>
+      </div>
+      <div class="dv-quote">先天下之忧而忧，后天下之乐而乐。<span class="src">——范仲淹《岳阳楼记》（宋代士大夫担当精神）</span></div>
+    </div>
+  </main>
+
+  <!-- 上一篇 / 返回 / 下一篇 -->
+  <nav class="dv-nav">
+    <a href="./longcheng-feijiang.html">
+      <span class="dir">‹ 上一篇</span>
+      <div class="nav-title">龙城飞将</div>
+    </a>
+    <a href="./history.html" class="nav-back">
+      <span class="dir">返回列表</span>
+      <div class="nav-title">历史故事</div>
+    </a>
+    <a href="./yangguan-sandie.html">
+      <span class="dir">下一篇 ›</span>
+      <div class="nav-title">阳关三叠</div>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <p>如梦令 · 传承中华古典诗词文化</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

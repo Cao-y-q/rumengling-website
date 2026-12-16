@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>诗仙李白 · 如梦令古典诗词文化</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    /* ===== 内联样式：本页自包含（与 style.css 兜底并存） ===== */
+    :root {
+      --paper: #f2ecdb; --paper-deep: #e8dfc6; --ink: #3a2e1f;
+      --ink-light: #6b5a42; --gold: #b08d4f; --gold-light: #d4b876;
+      --green: #5e8b6a; --green-deep: #3f6b52; --line: #d8c9a3;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      background-color: var(--paper); color: var(--ink); min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* 顶部导航 */
+    .site-header { position: relative; background: linear-gradient(180deg,#efe7cf 0%,#e6dcc0 100%); border-bottom: 1px solid var(--line); }
+    .nav-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; max-width: 1280px; margin: 0 auto; padding: 14px 24px; }
+    .nav-menu { display: flex; list-style: none; flex-wrap: wrap; gap: 4px; }
+    .nav-item a { display: block; padding: 8px 14px; font-size: 15px; color: var(--ink-light); border-radius: 4px; transition: all .25s ease; }
+    .nav-item a:hover { color: var(--gold); background: rgba(176,141,79,.1); }
+    .nav-item.active a { color: #fff; background: var(--gold); }
+    .nav-search { display: flex; align-items: center; margin-left: auto; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+    .nav-search input { border: none; outline: none; padding: 8px 14px; font-size: 14px; width: 160px; background: transparent; font-family: inherit; }
+    .search-btn { border: none; background: transparent; color: var(--gold); padding: 8px 14px; cursor: pointer; display: flex; align-items: center; }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .action-link { font-size: 14px; color: var(--ink-light); padding: 6px 12px; border: 1px solid var(--line); border-radius: 4px; transition: all .25s ease; }
+    .action-link:hover { color: var(--gold); border-color: var(--gold); }
+    .login-link { background: var(--gold); color: #fff; border-color: var(--gold); }
+    .login-link:hover { background: var(--gold-light); color: #fff; }
+    .brand-logo { font-size: 28px; font-family: "KaiTi","STKaiti","楷体",serif; color: var(--ink); letter-spacing: 6px; border-bottom: 2px solid var(--gold); padding-bottom: 2px; margin-left: auto; white-space: nowrap; }
+
+    /* 顶部水墨横幅 */
+    .pd-topbanner { position: relative; max-width: 1280px; margin: 18px auto 0; height: 260px; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 6px 24px rgba(58,46,31,.18); background: linear-gradient(180deg,rgba(242,236,219,.25),rgba(242,236,219,.45)), url("images/poet_top_banner.jpg") center / cover no-repeat; }
+    .pd-topbanner h1 { font-size: 46px; letter-spacing: 12px; font-weight: 500; color: var(--ink); text-shadow: 0 1px 6px rgba(247,241,221,.8); margin-bottom: 14px; }
+    .pd-topbanner .pd-banner-verse { font-size: 17px; letter-spacing: 4px; color: var(--ink-light); text-shadow: 0 1px 4px rgba(247,241,221,.8); }
+
+    /* 左文右像大卡片 */
+    .pd-hero-card { max-width: 1280px; margin: 26px auto 0; background: #fbf5e8; border-radius: 14px; box-shadow: 0 8px 28px rgba(58,46,31,.16); display: flex; align-items: stretch; overflow: hidden; min-height: 380px; }
+    .pd-hero-text { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 56px 48px; }
+    .pd-hero-text h2 { font-size: 42px; letter-spacing: 10px; font-weight: 500; color: #9c3b32; margin-bottom: 20px; }
+    .pd-hero-text p { font-size: 17px; line-height: 2; color: var(--ink-light); letter-spacing: 2px; }
+    .pd-hero-img { flex: 0 0 38%; min-width: 280px; }
+    .pd-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* 欢迎体验诗词之美 */
+    .pd-welcome { max-width: 960px; margin: 56px auto 0; padding: 0 24px; text-align: center; }
+    .pd-welcome h2 { font-size: 32px; letter-spacing: 8px; font-weight: 500; color: #9c3b32; margin-bottom: 28px; }
+    .pd-welcome p { font-size: 15.5px; line-height: 2.1; color: var(--ink-light); margin-bottom: 16px; text-align: center; }
+
+    /* 三列特色卡片 */
+    .pd-features { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; max-width: 1280px; margin: 48px auto 0; padding: 0 24px; }
+    .pd-feature { background: #fff; border-radius: 12px; padding: 30px 28px; box-shadow: 0 4px 16px rgba(58,46,31,.12); transition: transform .3s ease, box-shadow .3s ease; }
+    .pd-feature:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(58,46,31,.22); }
+    .pd-feature h3 { font-size: 22px; letter-spacing: 6px; font-weight: 500; color: #9c3b32; text-align: center; margin-bottom: 16px; }
+    .pd-feature p { font-size: 14.5px; line-height: 2; color: var(--ink-light); text-align: center; }
+
+    /* 代表名句卡片 */
+    .pd-quote-card { max-width: 960px; margin: 48px auto 0; padding: 0 24px; }
+    .pd-quote-inner { background: #fff; border-radius: 12px; padding: 34px 40px; box-shadow: 0 4px 16px rgba(58,46,31,.12); }
+    .pd-quote-inner h2 { font-size: 22px; letter-spacing: 4px; font-weight: 500; color: var(--gold); margin-bottom: 18px; padding-left: 12px; border-left: 4px solid var(--gold); }
+    .pd-quote { background: var(--paper); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; padding: 20px 24px; font-size: 16px; line-height: 2; color: var(--ink); margin-bottom: 14px; }
+    .pd-quote .src { display: block; margin-top: 8px; font-size: 13px; color: var(--ink-light); text-align: right; }
+
+    /* 滚动淡入：默认可见；仅当 JS 接管（body.pd-js-ready）时才先隐藏再淡入，避免 file:// 双击打开时空白 */
+    .pd-reveal { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
+    body.pd-js-ready .pd-reveal { opacity: 0; transform: translateY(18px); }
+    body.pd-js-ready .pd-reveal.pd-visible { opacity: 1; transform: translateY(0); }
+
+    /* 上一篇 / 返回 / 下一篇 */
+    .detail-nav { display: flex; gap: 16px; max-width: 960px; margin: 40px auto 60px; padding: 0 24px; }
+    .detail-nav a { flex: 1; background: #fff; border-radius: 8px; padding: 18px 22px; box-shadow: 0 4px 14px rgba(58,46,31,.12); transition: transform .3s ease, box-shadow .3s ease; }
+    .detail-nav a:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(58,46,31,.25); }
+    .detail-nav .dir { font-size: 12px; letter-spacing: 2px; color: var(--gold); }
+    .detail-nav .nav-title { font-size: 17px; color: var(--ink); margin-top: 6px; letter-spacing: 2px; }
+    .detail-nav .nav-back { flex: 0 0 auto; text-align: center; }
+
+    /* 页脚 */
+    .site-footer { text-align: center; padding: 26px 0 36px; color: var(--ink-light); font-size: 14px; letter-spacing: 3px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 900px) {
+      .pd-topbanner { height: 200px; }
+      .pd-topbanner h1 { font-size: 30px; letter-spacing: 6px; }
+      .pd-hero-card { flex-direction: column; }
+      .pd-hero-text { padding: 36px 28px; }
+      .pd-hero-text h2 { font-size: 30px; letter-spacing: 6px; }
+      .pd-hero-img { flex: none; min-width: 0; height: 280px; }
+      .pd-features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ 顶部导航（沿用站点现有导航） ============ -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="./index.html">首页</a></li>
+        <li class="nav-item"><a href="./find.html">发现</a></li>
+        <li class="nav-item active"><a href="./poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="./classics.html">中华典籍</a></li>
+        <li class="nav-item"><a href="./history.html">诗词故事</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="请输入诗词" />
+        <button type="button" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+  <!-- ============ 顶部水墨横幅 ============ -->
+  <section class="pd-topbanner pd-reveal">
+    <h1>诗仙 · 李白</h1>
+    <p class="pd-banner-verse">天生我材必有用，千金散尽还复来。</p>
+  </section>
+
+  <!-- ============ 左文右像大卡片 ============ -->
+  <section class="pd-hero-card pd-reveal">
+    <div class="pd-hero-text">
+      <h2>诗意流转千年</h2>
+      <p>一个把酒与月亮装进口袋的浪漫世界--走进李白的世界，感受诗仙的豪放与浪漫，看他以酒入诗、以月寄情，把盛唐的自信写进每一行。
+        他的世界里，山水不是风景，而是可以对话的朋友；美酒不是消遣，而是点燃诗情的火焰。他相信天生我材必有用，相信人生纵然失意，
+        也该仰天大笑、纵情山河。功名可以失去，权贵可以轻慢，但自由与想象永不低头。
+      </p>
+    </div>
+    <div class="pd-hero-img">
+      <img src="images/poet_hero_libai.jpg" alt="李白半身画像" />
+    </div>
+  </section>
+
+  <!-- ============ 欢迎体验诗词之美 ============ -->
+  <section class="pd-welcome pd-reveal">
+    <h2>聆听千古心声</h2>
+    <p>李白（701—762），字太白，号青莲居士，唐代伟大的浪漫主义诗人，被后人誉为“诗仙”。他少年博览群书，好剑术、喜任侠，二十五岁出蜀远游，足迹遍及大江南北，一生与山水、明月、美酒相伴。</p>
+    <p>他的诗想象奇特、气势奔放，山水、月酒、友情皆可入笔，将盛唐的自信与浪漫写到极致。天宝初年奉诏供奉翰林，后遭谗离京；安史之乱中入永王幕府，晚年漂泊，最终终老于当涂。</p>
+    <p>李白存诗约千首，《将进酒》《行路难》《梦游天姥吟留别》等传诵千古。他以天马行空的想象和清水芙蓉的语言，成为中国文化中自由、豪放与浪漫的永恒象征。</p>
+  </section>
+
+  <!-- ============ 三列特色卡片 ============ -->
+  <section class="pd-features pd-reveal">
+    <div class="pd-feature">
+      <h3>诗人足迹</h3>
+      <p>生于西域碎叶，成长于蜀中；二十五岁出蜀，漫游三峡、洞庭、庐山、金陵；奉诏入长安供奉翰林，赐金放还后再游四方；晚年流放夜郎，遇赦东归，病逝于当涂。</p>
+    </div>
+    <div class="pd-feature">
+      <h3>诗词精髓</h3>
+      <p>浪漫主义诗歌的巅峰：夸张奇特的想象、豪放飘逸的语言，“清水出芙蓉，天然去雕饰”，将个人豪情与天地山川融为一体。</p>
+    </div>
+    <div class="pd-feature">
+      <h3>文化传承</h3>
+      <p>酒与月的意象深入人心，侠客精神与自由人格感召后世无数文人；其诗篇被译为多种文字，是中华文化走向世界的一张名片。</p>
+    </div>
+  </section>
+
+  <!-- ============ 代表名句 ============ -->
+  <section class="pd-quote-card pd-reveal">
+    <div class="pd-quote-inner">
+      <h2>代表名句</h2>
+      <div class="pd-quote">长风破浪会有时，直挂云帆济沧海。<span class="src">——李白《行路难·其一》</span></div>
+      <div class="pd-quote">飞流直下三千尺，疑是银河落九天。<span class="src">——李白《望庐山瀑布》</span></div>
+      <div class="pd-quote">举杯邀明月，对影成三人。<span class="src">——李白《月下独酌·其一》</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 上一篇 / 返回 / 下一篇 ============ -->
+  <nav class="detail-nav">
+    <a href="./liqingzhao.html">
+      <span class="dir">‹ 上一篇</span>
+      <div class="nav-title">千古才女 · 李清照</div>
+    </a>
+    <a href="./poets.html" class="nav-back">
+      <span class="dir">返回列表</span>
+      <div class="nav-title">古代诗人</div>
+    </a>
+    <a href="./dufu.html">
+      <span class="dir">下一篇 ›</span>
+      <div class="nav-title">诗圣 · 杜甫</div>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <p>如梦令 · 传承中华古典诗词文化</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

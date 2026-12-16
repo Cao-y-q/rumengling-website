@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>昭君出塞 · 如梦令古典诗词文化</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <style>
+    .dv-wrap{max-width:1000px;margin:0 auto;padding:0 20px;}
+    .dv-hero{position:relative;margin:24px auto 28px;max-width:1180px;border-radius:14px;overflow:hidden;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 48px;color:#f7f1dd;box-shadow:0 8px 28px rgba(58,46,31,.22);}
+    .dv-hero .era-tag{display:inline-block;align-self:flex-start;font-size:13px;letter-spacing:3px;color:#f7f1dd;border:1px solid rgba(247,241,221,.65);border-radius:4px;padding:4px 14px;margin-bottom:16px;background:rgba(58,46,31,.25);}
+    .dv-hero h1{font-size:44px;letter-spacing:10px;font-weight:500;margin:0 0 14px;text-shadow:0 2px 10px rgba(0,0,0,.4);}
+    .dv-hero .verse{font-size:17px;letter-spacing:3px;color:rgba(247,241,221,.95);margin:0;}
+    .dv-card{background:#fff;border-radius:12px;padding:34px 38px;margin-bottom:24px;box-shadow:0 4px 16px rgba(58,46,31,.12);}
+    .dv-card-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+    .dv-icon{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b08d4f;background:rgba(176,141,79,.12);border:1px solid #b08d4f;}
+    .dv-card-head h2{font-size:22px;letter-spacing:4px;font-weight:500;color:#b08d4f;margin:0;}
+    .dv-meta{display:flex;flex-wrap:wrap;gap:10px 34px;background:#f2ecdb;border-radius:8px;padding:16px 20px;margin-bottom:16px;}
+    .dv-meta .item{font-size:14px;color:#6b5a42;}
+    .dv-meta .item strong{color:#b08d4f;font-weight:500;margin-right:6px;}
+    .dv-card p{font-size:15.5px;line-height:2.1;color:#5a4a33;margin:0 0 14px;text-indent:2em;}
+    .dv-card p:last-child{margin-bottom:0;}
+    .dv-quote{background:#f2ecdb;border-left:3px solid #b08d4f;border-radius:0 8px 8px 0;padding:20px 24px;font-size:16px;line-height:2;color:#3a2e1f;text-indent:0;}
+    .dv-quote .src{display:block;margin-top:10px;font-size:13px;color:#6b5a42;text-align:right;}
+    .dv-nav{display:flex;gap:16px;max-width:1000px;margin:10px auto 60px;padding:0 20px;}
+    .dv-nav a{flex:1;background:#fff;border-radius:10px;padding:18px 22px;box-shadow:0 4px 14px rgba(58,46,31,.12);transition:transform .3s,box-shadow .3s;text-decoration:none;color:inherit;}
+    .dv-nav a:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(58,46,31,.25);}
+    .dv-nav .dir{font-size:12px;letter-spacing:2px;color:#b08d4f;}
+    .dv-nav .nav-title{font-size:17px;color:#3a2e1f;margin-top:6px;letter-spacing:2px;}
+    .dv-nav .nav-back{flex:0 0 auto;text-align:center;}
+    @media(max-width:760px){
+      .dv-hero{padding:38px 24px;min-height:220px;}
+      .dv-hero h1{font-size:30px;letter-spacing:6px;}
+      .dv-card{padding:24px 20px;}
+      .dv-nav{flex-wrap:wrap;}
+      .dv-nav a{flex:1 1 100%;}
+    }
+  </style>
+
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="./index.html">首页</a></li>
+        <li class="nav-item"><a href="./find.html">发现</a></li>
+        <li class="nav-item"><a href="./poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="#">中华典籍</a></li>
+        <li class="nav-item active"><a href="./history.html">诗词故事</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="请输入诗词" />
+        <button type="button" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+
+  <!-- ============ 详情头图（古画横幅） ============ -->
+  <section class="dv-hero" style="background:linear-gradient(180deg,rgba(58,46,31,.35),rgba(58,46,31,.78)),url('images/find3.jpg') center / cover no-repeat;">
+    <span class="era-tag">秦汉</span>
+    <h1>昭君出塞</h1>
+    <p class="verse">一去紫台连朔漠，独留青冢向黄昏。</p>
+  </section>
+
+  <main class="dv-wrap">
+
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.6" fill="currentColor"/></svg></span>
+        <h2>故事概览</h2>
+      </div>
+      <div class="dv-meta"><span class="item"><strong>时代</strong>西汉（公元前 33 年）</span><span class="item"><strong>主要人物</strong>王昭君（王嫱）、汉元帝、呼韩邪单于</span><span class="item"><strong>文献出处</strong>《汉书·匈奴传》《后汉书·南匈奴传》</span></div><p>西汉元帝时，宫女王昭君自请远嫁匈奴，与呼韩邪单于和亲。她出塞之后，汉匈边境保持了长期的安宁，“边城晏闭，牛马布野”。昭君出塞成为民族和睦、和亲安边的千古佳话，也被历代诗人反复咏叹。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/><path d="M8 13h8M8 16h5"/></svg></span>
+        <h2>故事经过</h2>
+      </div>
+      <p>王昭君，名嫱，南郡秭归人，以良家子入选汉宫。相传汉元帝按画像召见宫女，宫女们纷纷贿赂画工毛延寿，唯独昭君不肯，毛延寿便把她画得丑陋，使她始终不得见皇帝。</p><p>匈奴呼韩邪单于入朝求亲，昭君自请远嫁。临行辞别之时，元帝才见她容貌绝代、举止优雅，悔之已晚，却已无法挽留。昭君告别汉宫，北出塞外，嫁给呼韩邪单于，被封为“宁胡阏氏”。</p><p>昭君出塞之后，汉匈之间长期没有战事，边境呈现“牛马布野、黎庶无干戈”的太平景象。她把中原的农耕、纺织技艺带到塞外，促进了两族的交流与和睦。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c0-4 2-7 6-8l.6 1.6C9.4 9.8 8 11.4 8 13h3v6H5v-4z"/><path d="M13 15c0-4 2-7 6-8l.6 1.6c-2.2 1.2-3.6 2.8-3.6 4.4H19v6h-6v-4z"/></svg></span>
+        <h2>原文出处</h2>
+      </div>
+      <div class="dv-quote">昭君字嫱，南郡人也。元帝时，以良家子选入掖庭。时呼韩邪来朝，帝敕以宫女五人赐之。昭君入宫数岁，不得见御，积悲怨，乃请掖庭令求行。<span class="src">——《后汉书·南匈奴传》</span></div>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 11l8 4 8-4"/><path d="M4 15l8 4 8-4"/></svg></span>
+        <h2>后世启示</h2>
+      </div>
+      <p>昭君以一女子之身，远赴塞外，换来了汉匈数十年的边境安宁。她的故事被视为民族和睦的象征，也让后人明白：和平来之不易，文明的交流与包容，胜过兵戎相见。</p>
+    </div>
+    <div class="dv-card">
+      <div class="dv-card-head">
+        <span class="dv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3-5 3 1.4-5.8L4 9.3l5.8-.7L12 3z"/></svg></span>
+        <h2>相关诗词</h2>
+      </div>
+      <div class="dv-quote">群山万壑赴荆门，生长明妃尚有村。<br />一去紫台连朔漠，独留青冢向黄昏。<br />画图省识春风面，环佩空归夜月魂。<br />千载琵琶作胡语，分明怨恨曲中论。<span class="src">——杜甫《咏怀古迹·其三》</span></div>
+    </div>
+  </main>
+
+  <!-- 上一篇 / 返回 / 下一篇 -->
+  <nav class="dv-nav">
+    <a href="./duiniu-qintan.html">
+      <span class="dir">‹ 上一篇</span>
+      <div class="nav-title">对牛弹琴</div>
+    </a>
+    <a href="./history.html" class="nav-back">
+      <span class="dir">返回列表</span>
+      <div class="nav-title">历史故事</div>
+    </a>
+    <a href="./longcheng-feijiang.html">
+      <span class="dir">下一篇 ›</span>
+      <div class="nav-title">龙城飞将</div>
+    </a>
+  </nav>
+
+  <footer class="site-footer">
+    <p>如梦令 · 传承中华古典诗词文化</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

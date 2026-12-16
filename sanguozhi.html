@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三国志 · 古典典籍</title>
+<style>
+:root{
+  --paper:#f2ecdb;--ink:#3a2e1f;--ink-light:#6b5a42;
+  --gold:#b08d4f;--gold-light:#d4b876;--line:#d8c9a3;--red:#9c5a4a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  background-color:var(--paper);color:var(--ink);min-height:100vh;
+}
+a{text-decoration:none;color:inherit;}
+
+.back-btn{
+  position:fixed;top:24px;left:24px;z-index:99;
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,251,238,.92);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(58,46,31,.18);transition:all .25s ease;
+}
+.back-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+.back-btn svg{width:22px;height:22px;}
+
+.banner{width:100%;max-width:1180px;margin:0 auto;padding:28px 24px 0;}
+.banner img{width:100%;display:block;border-radius:8px;box-shadow:0 6px 20px rgba(58,46,31,.2);}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 24px 60px;}
+
+.page-title{text-align:center;margin:30px 0 36px;}
+.page-title h1{font-size:34px;letter-spacing:10px;color:var(--red);font-weight:500;}
+.page-title .sub{margin-top:12px;font-size:15px;letter-spacing:4px;color:var(--ink-light);}
+.page-title .divider{width:80px;height:2px;background:var(--gold);margin:18px auto 0;}
+
+.card{
+  background:#fff;border-radius:8px;overflow:hidden;
+  box-shadow:0 4px 16px rgba(58,46,31,.15);
+  display:grid;grid-template-columns:1fr 1.25fr;gap:0;
+  margin-bottom:34px;align-items:center;
+}
+.card .pic{min-height:300px;background-size:cover;background-position:center;}
+.card .txt{padding:38px 40px;}
+.card .txt h2{font-size:24px;letter-spacing:5px;color:var(--red);font-weight:500;margin-bottom:16px;}
+.card .txt p{font-size:15px;line-height:2.05;color:var(--ink-light);margin-bottom:12px;}
+.quote{
+  border-left:3px solid var(--gold);background:#faf5e6;
+  padding:14px 18px;font-size:14px;line-height:1.95;color:var(--ink-light);border-radius:0 4px 4px 0;margin-top:8px;
+}
+
+.essay{
+  background:#fff;border-radius:8px;padding:34px 40px;
+  box-shadow:0 4px 16px rgba(58,46,31,.15);margin-bottom:34px;
+}
+.essay h3{font-size:22px;letter-spacing:4px;color:var(--ink);font-weight:500;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+.essay p{font-size:15px;line-height:2.05;color:var(--ink-light);margin-bottom:12px;text-indent:2em;}
+
+.poem-card{background:#fff;border-radius:16px;padding:38px 40px 30px;box-shadow:0 6px 20px rgba(58,46,31,.18);margin-top:20px;position:relative;}
+.poem-card .pc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;}
+.poem-card .pc-label{font-size:17px;letter-spacing:4px;color:var(--red);}
+.poem-card .pc-label::after{content:"";display:inline-block;width:46px;height:1px;background:var(--line);margin-left:14px;vertical-align:middle;}
+.poem-card .pc-side{font-size:14px;letter-spacing:3px;color:var(--ink-light);}
+.poem-card .pc-title{text-align:center;font-size:38px;letter-spacing:12px;color:var(--ink);font-weight:600;margin:18px 0 10px;}
+.poem-card .pc-author{text-align:center;font-size:15px;letter-spacing:4px;color:var(--ink-light);margin-bottom:30px;}
+.poem-card .pc-lines{text-align:center;}
+.poem-card .pc-lines p{font-size:22px;line-height:2.6;letter-spacing:3px;color:var(--ink);}
+.poem-card .pc-tag{display:inline-block;margin-top:26px;font-size:13px;letter-spacing:2px;color:var(--red);border:1px solid var(--gold-light);border-radius:6px;padding:5px 14px;}
+.poem-card .pc-actions{display:flex;align-items:center;gap:24px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);}
+.poem-card .pc-read{flex:1;background:var(--red);color:#fff;text-align:center;letter-spacing:4px;font-size:17px;padding:16px;border-radius:12px;display:flex;justify-content:center;align-items:center;gap:8px;transition:background .25s ease;}
+.poem-card .pc-read:hover{background:#82463a;}
+.poem-card .pc-switch{font-size:15px;letter-spacing:2px;color:var(--ink-light);display:flex;align-items:center;gap:6px;cursor:pointer;}
+.poem-card .pc-note{display:none;margin-top:22px;padding:18px 20px;background:#faf5e6;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;font-size:14px;line-height:1.95;color:var(--ink-light);text-indent:2em;}
+.poem-card .pc-note.show{display:block;}
+.poem-card .pc-counter{font-size:13px;letter-spacing:2px;color:var(--gold);}
+
+@keyframes pcFade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.poem-card .pc-fade{animation:pcFade .5s ease both;}
+.poem-card .pc-title,.poem-card .pc-author,.poem-card .pc-lines{transition:opacity .3s ease;}
+
+@media (max-width:800px){
+  .card{grid-template-columns:1fr;}
+  .card .pic{min-height:220px;}
+  .card .txt{padding:28px 24px;}
+  .poem-card{padding:28px 22px 24px;}
+  .poem-card .pc-title{font-size:30px;letter-spacing:8px;}
+  .poem-card .pc-lines p{font-size:18px;line-height:2.3;}
+}
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="classics.html" title="返回典籍页">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="15 18 9 12 15 6"></polyline>
+  </svg>
+</a>
+
+<div class="wrap">
+
+  <div class="page-title">
+    <h1>《三国志》</h1>
+    <div class="sub">西晋 · 陈寿 · 三国鼎立之正史</div>
+    <div class="divider"></div>
+  </div>
+
+  <section class="card">
+    <div class="pic" style="background:url('images/sanguozhi.jpg') center/cover no-repeat;"></div>
+    <div class="txt">
+      <h2>赤壁 · 三分天下</h2>
+      <p>东汉末年，曹操南下，孙权、刘备联军于赤壁大破曹军，奠定魏、蜀、吴三分天下的格局。</p>
+      <p>《三国志》分魏、蜀、吴三书，共六十五卷，叙事简洁，取材严谨，是研究三国历史的第一手正史。</p>
+      <div class="quote">陈寿为晋人，以魏为正统，故《魏书》居前，蜀、吴次之。</div>
+    </div>
+  </section>
+
+  <section class="essay">
+    <h3>典籍背景与故事</h3>
+    <p>《三国志》作者陈寿，西晋史学家，原仕蜀汉，蜀亡后入晋。他以三国并立的史实，分撰《魏书》《蜀书》《吴书》，合为一书，是记载魏、蜀、吴三国鼎立时期的纪传体国别史。</p>
+    <p>书中《诸葛亮传》记其隆中对策、辅佐刘备、鞠躬尽瘁；《关羽传》写其万军之中斩颜良、水淹七军；《周瑜传》详载赤壁之战。陈寿叙事审慎，不采虚妄之说，故史料价值极高。</p>
+    <p>南朝宋裴松之为《三国志》作注，广引佚书，补其缺漏、辨其疑误，注文篇幅几与正文相当，保存了大量已失传的史料，使《三国志》内容更为丰赡。</p>
+    <p>后世罗贯中据《三国志》及裴注，敷演成长篇小说《三国演义》，草船借箭、空城计、借东风等故事深入人心。然小说多有艺术虚构，欲知真实三国，仍当读陈寿原书。</p>
+  </section>
+
+  <div class="poem-card" id="poemCard">
+    <div class="pc-head">
+      <span class="pc-label">今日一诗</span>
+      <span class="pc-side" id="pcSide">三国志·魏书</span>
+    </div>
+    <div class="pc-title" id="pcTitle">观沧海</div>
+    <div class="pc-author" id="pcAuthor">〔东汉末〕 曹操</div>
+    <div class="pc-lines" id="pcLines">
+      <p>东临碣石，以观沧海。</p>
+      <p>水何澹澹，山岛竦峙。</p>
+      <p>树木丛生，百草丰茂。</p>
+      <p>秋风萧瑟，洪波涌起。</p>
+      <p>日月之行，若出其中；</p>
+      <p>星汉灿烂，若出其里。</p>
+    </div>
+    <span class="pc-tag">诗意</span>
+    <div class="pc-note" id="pcNote"></div>
+
+    <div class="pc-actions">
+      <a class="pc-read" href="javascript:void(0)" id="pcRead">查看诗意 ›</a>
+      <span class="pc-switch" id="pcSwitch">⇄ 换一首</span>
+    </div>
+    <div style="text-align:right;margin-top:14px;"><span class="pc-counter" id="pcCounter">1 / 3</span></div>
+  </div>
+
+<script>
+const POEMS = [
+  {side:'三国志·魏书',title:'观沧海',author:'〔东汉末〕 曹操',lines:['东临碣石，以观沧海。', '水何澹澹，山岛竦峙。', '树木丛生，百草丰茂。', '秋风萧瑟，洪波涌起。', '日月之行，若出其中；', '星汉灿烂，若出其里。'],note:'《观沧海》为曹操北征乌桓登碣石所作，吞吐日月、包蕴星汉，气魄雄浑，是建安诗歌苍凉慷慨的代表。'},
+  {side:'三国志·魏书',title:'龟虽寿',author:'〔东汉末〕 曹操',lines:['神龟虽寿，犹有竟时。', '腾蛇乘雾，终为土灰。', '老骥伏枥，志在千里；', '烈士暮年，壮心不已。'],note:'《龟虽寿》以老骥自比，“老骥伏枥，志在千里”抒写老当益壮、建功立业的雄心，为曹操名篇。'},
+  {side:'三国志·魏书',title:'短歌行',author:'〔东汉末〕 曹操',lines:['对酒当歌，人生几何！', '譬如朝露，去日苦多。', '青青子衿，悠悠我心。', '但为君故，沉吟至今。', '山不厌高，海不厌深。', '周公吐哺，天下归心。'],note:'《短歌行》借酒抒怀，叹人生短促而思贤若渴，“周公吐哺，天下归心”道出一统天下的抱负，气韵沉雄。'}
+];
+let idx = 0;
+const el = id => document.getElementById(id);
+function render(){
+  const p = POEMS[idx];
+  el("pcSide").textContent = p.side;
+  el("pcTitle").textContent = p.title;
+  el("pcAuthor").textContent = p.author;
+  el("pcLines").innerHTML = p.lines.map(l=>"<p>"+l+"</p>").join("");
+  el("pcNote").textContent = p.note;
+  el("pcNote").classList.remove("show");
+  el("pcCounter").textContent = (idx+1)+" / "+POEMS.length;
+  [el("pcTitle"),el("pcAuthor"),el("pcLines")].forEach(n=>{
+    n.classList.remove("pc-fade"); void n.offsetWidth; n.classList.add("pc-fade");
+  });
+}
+
+el("pcSwitch").addEventListener("click",()=>{ idx=(idx+1)%POEMS.length; render(); });
+el("pcRead").addEventListener("click",e=>{ e.preventDefault(); el("pcNote").classList.toggle("show"); });
+
+render();
+</script>
+</div>
+
+</body>
+</html>

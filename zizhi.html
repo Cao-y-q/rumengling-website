@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资治通鉴 · 古典典籍</title>
+<style>
+:root{
+  --paper:#f2ecdb;--ink:#3a2e1f;--ink-light:#6b5a42;
+  --gold:#b08d4f;--gold-light:#d4b876;--line:#d8c9a3;--red:#9c5a4a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  background-color:var(--paper);color:var(--ink);min-height:100vh;
+}
+a{text-decoration:none;color:inherit;}
+
+.back-btn{
+  position:fixed;top:24px;left:24px;z-index:99;
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,251,238,.92);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(58,46,31,.18);transition:all .25s ease;
+}
+.back-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+.back-btn svg{width:22px;height:22px;}
+
+.banner{width:100%;max-width:1180px;margin:0 auto;padding:28px 24px 0;}
+.banner img{width:100%;display:block;border-radius:8px;box-shadow:0 6px 20px rgba(58,46,31,.2);}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 24px 60px;}
+
+.page-title{text-align:center;margin:30px 0 36px;}
+.page-title h1{font-size:34px;letter-spacing:10px;color:var(--red);font-weight:500;}
+.page-title .sub{margin-top:12px;font-size:15px;letter-spacing:4px;color:var(--ink-light);}
+.page-title .divider{width:80px;height:2px;background:var(--gold);margin:18px auto 0;}
+
+.card{
+  background:#fff;border-radius:8px;overflow:hidden;
+  box-shadow:0 4px 16px rgba(58,46,31,.15);
+  display:grid;grid-template-columns:1fr 1.25fr;gap:0;
+  margin-bottom:34px;align-items:center;
+}
+.card .pic{min-height:300px;background-size:cover;background-position:center;}
+.card .txt{padding:38px 40px;}
+.card .txt h2{font-size:24px;letter-spacing:5px;color:var(--red);font-weight:500;margin-bottom:16px;}
+.card .txt p{font-size:15px;line-height:2.05;color:var(--ink-light);margin-bottom:12px;}
+.quote{
+  border-left:3px solid var(--gold);background:#faf5e6;
+  padding:14px 18px;font-size:14px;line-height:1.95;color:var(--ink-light);border-radius:0 4px 4px 0;margin-top:8px;
+}
+
+.essay{
+  background:#fff;border-radius:8px;padding:34px 40px;
+  box-shadow:0 4px 16px rgba(58,46,31,.15);margin-bottom:34px;
+}
+.essay h3{font-size:22px;letter-spacing:4px;color:var(--ink);font-weight:500;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+.essay p{font-size:15px;line-height:2.05;color:var(--ink-light);margin-bottom:12px;text-indent:2em;}
+
+.poem-card{background:#fff;border-radius:16px;padding:38px 40px 30px;box-shadow:0 6px 20px rgba(58,46,31,.18);margin-top:20px;position:relative;}
+.poem-card .pc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;}
+.poem-card .pc-label{font-size:17px;letter-spacing:4px;color:var(--red);}
+.poem-card .pc-label::after{content:"";display:inline-block;width:46px;height:1px;background:var(--line);margin-left:14px;vertical-align:middle;}
+.poem-card .pc-side{font-size:14px;letter-spacing:3px;color:var(--ink-light);}
+.poem-card .pc-title{text-align:center;font-size:38px;letter-spacing:12px;color:var(--ink);font-weight:600;margin:18px 0 10px;}
+.poem-card .pc-author{text-align:center;font-size:15px;letter-spacing:4px;color:var(--ink-light);margin-bottom:30px;}
+.poem-card .pc-lines{text-align:center;}
+.poem-card .pc-lines p{font-size:22px;line-height:2.6;letter-spacing:3px;color:var(--ink);}
+.poem-card .pc-tag{display:inline-block;margin-top:26px;font-size:13px;letter-spacing:2px;color:var(--red);border:1px solid var(--gold-light);border-radius:6px;padding:5px 14px;}
+.poem-card .pc-actions{display:flex;align-items:center;gap:24px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);}
+.poem-card .pc-read{flex:1;background:var(--red);color:#fff;text-align:center;letter-spacing:4px;font-size:17px;padding:16px;border-radius:12px;display:flex;justify-content:center;align-items:center;gap:8px;transition:background .25s ease;}
+.poem-card .pc-read:hover{background:#82463a;}
+.poem-card .pc-switch{font-size:15px;letter-spacing:2px;color:var(--ink-light);display:flex;align-items:center;gap:6px;cursor:pointer;}
+.poem-card .pc-note{display:none;margin-top:22px;padding:18px 20px;background:#faf5e6;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;font-size:14px;line-height:1.95;color:var(--ink-light);text-indent:2em;}
+.poem-card .pc-note.show{display:block;}
+.poem-card .pc-counter{font-size:13px;letter-spacing:2px;color:var(--gold);}
+
+@keyframes pcFade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.poem-card .pc-fade{animation:pcFade .5s ease both;}
+.poem-card .pc-title,.poem-card .pc-author,.poem-card .pc-lines{transition:opacity .3s ease;}
+
+@media (max-width:800px){
+  .card{grid-template-columns:1fr;}
+  .card .pic{min-height:220px;}
+  .card .txt{padding:28px 24px;}
+  .poem-card{padding:28px 22px 24px;}
+  .poem-card .pc-title{font-size:30px;letter-spacing:8px;}
+  .poem-card .pc-lines p{font-size:18px;line-height:2.3;}
+}
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="classics.html" title="返回典籍页">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="15 18 9 12 15 6"></polyline>
+  </svg>
+</a>
+<div class="wrap">
+
+  <div class="page-title">
+    <h1>《资治通鉴》</h1>
+    <div class="sub">北宋 · 司马光 · 编年体通史之巨著</div>
+    <div class="divider"></div>
+  </div>
+
+  <section class="card">
+    <div class="pic" style="background:url('images/zizhi.jpg') center/cover no-repeat;"></div>
+    <div class="txt">
+      <h2>司马君实 · 以史为鉴</h2>
+      <p>司马光，字君实，北宋政治家、史学家。奉宋英宗之命，历时十九年主编《资治通鉴》二百九十四卷。</p>
+      <p>全书上起周威烈王二十三年（前403年），下迄五代后周显德六年（959年），记一千三百六十二年兴亡治乱。</p>
+      <div class="quote">“鉴于往事，有资于治道”，故名“资治通鉴”。</div>
+    </div>
+  </section>
+
+  <section class="essay">
+    <h3>典籍背景与故事</h3>
+    <p>《资治通鉴》是中国最大的一部编年体通史。司马光早年嫌《史记》以来纪传体卷帙浩繁，帝王难以遍览，遂立志编撰一部简明的历代治乱之书，供统治者以史为鉴。</p>
+    <p>治平三年（1066年），司马光奉诏设局修书，刘攽、刘恕、范祖禹等协助，分工两汉、三国、南北朝、唐五代，司马光总其成，删繁考异，历时十九年，于元丰七年（1084年）成书，宋神宗赐名“资治通鉴”。</p>
+    <p>全书以年月为纲，按朝代分为十六纪，叙事详于政治、军事与国家兴衰，尤其注重君臣治国得失、战争成败与用人之道。“三家分晋”开篇，以礼名分论天下秩序，立意深远。</p>
+    <p>司马光与王安石政见不合，退居洛阳十五年专力修史。书成之后，成为后世帝王将相必读之鉴，与《史记》并称史学双璧。胡三省作《资治通鉴音注》，尤为学者所重。</p>
+  </section>
+
+  <div class="poem-card" id="poemCard">
+    <div class="pc-head">
+      <span class="pc-label">今日一诗</span>
+      <span class="pc-side" id="pcSide">咏史怀古</span>
+    </div>
+    <div class="pc-title" id="pcTitle">赤壁</div>
+    <div class="pc-author" id="pcAuthor">〔唐代〕 杜牧</div>
+    <div class="pc-lines" id="pcLines">
+      <p>折戟沉沙铁未销，</p>
+      <p>自将磨洗认前朝。</p>
+      <p>东风不与周郎便，</p>
+      <p>铜雀春深锁二乔。</p>
+    </div>
+    <span class="pc-tag">诗意</span>
+    <div class="pc-note" id="pcNote"></div>
+
+    <div class="pc-actions">
+      <a class="pc-read" href="javascript:void(0)" id="pcRead">查看诗意 ›</a>
+      <span class="pc-switch" id="pcSwitch">⇄ 换一首</span>
+    </div>
+    <div style="text-align:right;margin-top:14px;"><span class="pc-counter" id="pcCounter">1 / 3</span></div>
+  </div>
+
+<script>
+const POEMS = [
+  {side:'咏史怀古',title:'赤壁',author:'〔唐代〕 杜牧',lines:['折戟沉沙铁未销，', '自将磨洗认前朝。', '东风不与周郎便，', '铜雀春深锁二乔。'],note:'《赤壁》借沉沙折戟咏史，以假设之笔评说三国赤壁之战，议论精警，与《资治通鉴》以史为鉴的旨趣相通。'},
+  {side:'咏史怀古',title:'夏日绝句',author:'〔宋代〕 李清照',lines:['生当作人杰，死亦为鬼雄。', '至今思项羽，不肯过江东。'],note:'《夏日绝句》借项羽乌江不渡的史事抒怀，“生当作人杰，死亦为鬼雄”掷地有声，咏史中见气节。'},
+  {side:'咏史怀古',title:'乌衣巷',author:'〔唐代〕 刘禹锡',lines:['朱雀桥边野草花，', '乌衣巷口夕阳斜。', '旧时王谢堂前燕，', '飞入寻常百姓家。'],note:'《乌衣巷》借六朝王谢豪门的兴衰寄慨，旧时堂前燕子飞入百姓家，写尽历史沧桑，是咏史怀古诗名篇。'}
+];
+let idx = 0;
+const el = id => document.getElementById(id);
+function render(){
+  const p = POEMS[idx];
+  el("pcSide").textContent = p.side;
+  el("pcTitle").textContent = p.title;
+  el("pcAuthor").textContent = p.author;
+  el("pcLines").innerHTML = p.lines.map(l=>"<p>"+l+"</p>").join("");
+  el("pcNote").textContent = p.note;
+  el("pcNote").classList.remove("show");
+  el("pcCounter").textContent = (idx+1)+" / "+POEMS.length;
+  [el("pcTitle"),el("pcAuthor"),el("pcLines")].forEach(n=>{
+    n.classList.remove("pc-fade"); void n.offsetWidth; n.classList.add("pc-fade");
+  });
+}
+
+el("pcSwitch").addEventListener("click",()=>{ idx=(idx+1)%POEMS.length; render(); });
+el("pcRead").addEventListener("click",e=>{ e.preventDefault(); el("pcNote").classList.toggle("show"); });
+
+render();
+</script>
+</div>
+
+</body>
+</html>

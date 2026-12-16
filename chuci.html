@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>楚辞 · 古典典籍</title>
+<style>
+:root{
+  --paper:#f2ecdb;--ink:#3a2e1f;--ink-light:#6b5a42;
+  --gold:#b08d4f;--gold-light:#d4b876;--line:#d8c9a3;--red:#9c5a4a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  background-color:var(--paper);color:var(--ink);min-height:100vh;
+}
+a{text-decoration:none;color:inherit;}
+
+.back-btn{
+  position:fixed;top:24px;left:24px;z-index:99;
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,251,238,.92);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(58,46,31,.18);transition:all .25s ease;
+}
+.back-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+.back-btn svg{width:22px;height:22px;}
+
+.banner{width:100%;max-width:1180px;margin:0 auto;padding:28px 24px 0;}
+.banner img{width:100%;display:block;border-radius:8px;box-shadow:0 6px 20px rgba(58,46,31,.2);}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 24px 60px;}
+
+.page-title{text-align:center;margin:30px 0 36px;}
+.page-title h1{font-size:34px;letter-spacing:10px;color:var(--red);font-weight:500;}
+.page-title .sub{margin-top:12px;font-size:15px;letter-spacing:4px;color:var(--ink-light);}
+.page-title .divider{width:80px;height:2px;background:var(--gold);margin:18px auto 0;}
+
+.card{
+  background:#fff;border-radius:8px;overflow:hidden;
+  box-shadow:0 4px 16px rgba(58,46,31,.15);
+  display:grid;grid-template-columns:1fr 1.25fr;gap:0;
+  margin-bottom:34px;align-items:center;
+}
+.card .pic{min-height:300px;background-size:cover;background-position:center;}
+.card .txt{padding:38px 40px;}
+.card .txt h2{font-size:24px;letter-spacing:5px;color:var(--red);font-weight:500;margin-bottom:16px;}
+.card .txt p{font-size:15px;line-height:2.05;color:var(--ink-light);margin-bottom:12px;}
+.quote{
+  border-left:3px solid var(--gold);background:#faf5e6;
+  padding:14px 18px;font-size:14px;line-height:1.95;color:var(--ink-light);border-radius:0 4px 4px 0;margin-top:8px;
+}
+
+.essay{
+  background:#fff;border-radius:8px;padding:34px 40px;
+  box-shadow:0 4px 16px rgba(58,46,31,.15);margin-bottom:34px;
+}
+.essay h3{font-size:22px;letter-spacing:4px;color:var(--ink);font-weight:500;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+.essay p{font-size:15px;line-height:2.05;color:var(--ink-light);margin-bottom:12px;text-indent:2em;}
+
+.poem-card{background:#fff;border-radius:16px;padding:38px 40px 30px;box-shadow:0 6px 20px rgba(58,46,31,.18);margin-top:20px;position:relative;}
+.poem-card .pc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;}
+.poem-card .pc-label{font-size:17px;letter-spacing:4px;color:var(--red);}
+.poem-card .pc-label::after{content:"";display:inline-block;width:46px;height:1px;background:var(--line);margin-left:14px;vertical-align:middle;}
+.poem-card .pc-side{font-size:14px;letter-spacing:3px;color:var(--ink-light);}
+.poem-card .pc-title{text-align:center;font-size:38px;letter-spacing:12px;color:var(--ink);font-weight:600;margin:18px 0 10px;}
+.poem-card .pc-author{text-align:center;font-size:15px;letter-spacing:4px;color:var(--ink-light);margin-bottom:30px;}
+.poem-card .pc-lines{text-align:center;}
+.poem-card .pc-lines p{font-size:22px;line-height:2.6;letter-spacing:3px;color:var(--ink);}
+.poem-card .pc-tag{display:inline-block;margin-top:26px;font-size:13px;letter-spacing:2px;color:var(--red);border:1px solid var(--gold-light);border-radius:6px;padding:5px 14px;}
+.poem-card .pc-note{display:none;margin-top:22px;padding:18px 20px;background:#faf5e6;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;font-size:14px;line-height:1.95;color:var(--ink-light);text-indent:2em;}
+.poem-card .pc-note.show{display:block;}
+.poem-card .pc-actions{display:flex;align-items:center;gap:24px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);}
+.poem-card .pc-read{flex:1;background:var(--red);color:#fff;text-align:center;letter-spacing:4px;font-size:17px;padding:16px;border-radius:12px;display:flex;justify-content:center;align-items:center;gap:8px;transition:background .25s ease;}
+.poem-card .pc-read:hover{background:#82463a;}
+.poem-card .pc-switch{font-size:15px;letter-spacing:2px;color:var(--ink-light);display:flex;align-items:center;gap:6px;cursor:pointer;}
+.poem-card .pc-counter{font-size:13px;letter-spacing:2px;color:var(--gold);}
+
+@keyframes pcFade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.poem-card .pc-fade{animation:pcFade .5s ease both;}
+.poem-card .pc-title,.poem-card .pc-author,.poem-card .pc-lines{transition:opacity .3s ease;}
+
+@media (max-width:800px){
+  .card{grid-template-columns:1fr;}
+  .card .pic{min-height:220px;}
+  .card .txt{padding:28px 24px;}
+  .poem-card{padding:28px 22px 24px;}
+  .poem-card .pc-title{font-size:30px;letter-spacing:8px;}
+  .poem-card .pc-lines p{font-size:18px;line-height:2.3;}
+}
+</style>
+</head>
+<body>
+<a class="back-btn" href="classics.html" title="返回典籍页">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="15 18 9 12 15 6"></polyline>
+  </svg>
+</a>
+<div class="wrap">
+  <div class="page-title">
+    <h1>《楚辞》</h1>
+    <div class="sub">战国楚地 · 浪漫辞赋之祖</div>
+    <div class="divider"></div>
+  </div>
+  <section class="card">
+    <div class="pic" style="background:url('images/chuci.jpg') center/cover no-repeat;"></div>
+    <div class="txt">
+      <h2>离骚 · 幽怀</h2>
+      <p>路漫漫其修远兮，吾将上下而求索。</p>
+      <p>《楚辞》以楚方言、楚风物入文，想象奇崛，辞藻瑰丽，开创浪漫主义文学传统，屈原为其代表。</p>
+      <div class="quote">“其文长于言情，灵逸飞扬，为后世辞赋之源头。”</div>
+    </div>
+  </section>
+  <section class="essay">
+    <h3>典籍背景与故事</h3>
+    <p>《楚辞》是战国时期以屈原作品为核心的辞赋总集，由西汉刘向辑录。它不同于《诗经》的四言短句，句式自由多变，多用“兮”字调节语气，充满楚地巫风与浪漫想象。</p>
+    <p>屈原是楚辞的开创者，一生心怀家国，忠而被谤。《离骚》是他的代表作，自述身世、志向与悲愤，借香草美人寄托理想，形成独特的比兴体系。</p>
+    <p>除屈原外，宋玉、唐勒、景差等人亦有佳作。《九歌》《九章》《天问》等篇目，或祭神抒情，或问天叩理，想象力驰骋天地之间。</p>
+    <p>楚辞与诗经并称“风骚”，分别代表中国文学浪漫与写实两大源头，深刻影响后世诗文。</p>
+  </section>
+  <div class="poem-card" id="poemCard">
+    <div class="pc-head">
+      <span class="pc-label">今日一辞</span>
+      <span class="pc-side" id="pcSide">屈原 · 离骚</span>
+    </div>
+    <div class="pc-title" id="pcTitle">离骚节选</div>
+    <div class="pc-author" id="pcAuthor">〔战国〕屈原</div>
+    <div class="pc-lines" id="pcLines">
+      <p>路漫漫其修远兮，</p>
+      <p>吾将上下而求索。</p>
+      <p>饮余马于咸池兮，</p>
+      <p>总余辔乎扶桑。</p>
+    </div>
+    <span class="pc-tag">诗意</span>
+    <div class="pc-note" id="pcNote"></div>
+    <div class="pc-actions">
+      <a class="pc-read" href="javascript:void(0)" id="pcRead">查看诗意 ›</a>
+      <span class="pc-switch" id="pcSwitch">⇄ 换一首</span>
+    </div>
+    <div style="text-align:right;margin-top:14px;"><span class="pc-counter" id="pcCounter">1 / 3</span></div>
+  </div>
+<script>
+const POEMS = [
+  {side:"屈原 · 离骚",title:"离骚节选",author:"〔战国〕屈原",
+  lines:["路漫漫其修远兮，","吾将上下而求索。","饮余马于咸池兮，","总余辔乎扶桑。"],
+  note:"此句表达诗人追求理想、不畏长路的执着。纵然前路遥远渺茫，仍坚持追寻心中正道。"},
+  {side:"屈原 · 九歌",title:"湘夫人节选",author:"〔战国〕屈原",
+  lines:["袅袅兮秋风，","洞庭波兮木叶下。","登白薠兮骋望，","与佳期兮夕张。"],
+  note:"秋风缓缓吹拂，洞庭湖水泛起波纹，树叶纷纷飘落，渲染空灵凄清的相思意境。"},
+  {side:"屈原 · 天问",title:"天问节选",author:"〔战国〕屈原",
+  lines:["遂古之初，谁传道之？","上下未形，何由考之？","冥昭瞢暗，谁能极之？","冯翼惟象，何以识之？"],
+  note:"诗人面向苍天发问，追问宇宙起源、天地形成，充满上古先民的探索精神。"}
+];
+let idx = 0;
+const el = id => document.getElementById(id);
+function render(){
+  const p = POEMS[idx];
+  el("pcSide").textContent = p.side;
+  el("pcTitle").textContent = p.title;
+  el("pcAuthor").textContent = p.author;
+  el("pcLines").innerHTML = p.lines.map(l=>"<p>"+l+"</p>").join("");
+  el("pcNote").textContent = p.note;
+  el("pcNote").classList.remove("show");
+  el("pcCounter").textContent = (idx+1)+" / "+POEMS.length;
+  [el("pcTitle"),el("pcAuthor"),el("pcLines")].forEach(n=>{
+    n.classList.remove("pc-fade"); void n.offsetWidth; n.classList.add("pc-fade");
+  });
+}
+el("pcSwitch").addEventListener("click",()=>{ idx=(idx+1)%POEMS.length; render(); });
+el("pcRead").addEventListener("click",e=>{ e.preventDefault(); el("pcNote").classList.toggle("show"); });
+render();
+</script>
+</div>
+</body>
+</html>

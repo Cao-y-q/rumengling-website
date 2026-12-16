@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>搜索结果 · 如梦令</title>
+  <style>
+    /* ---------- 全局变量 ---------- */
+    :root {
+      --paper: #f4eed9;
+      --paper-2: #ece1c2;
+      --card: #fffdf7;
+      --ink: #3a2e1f;
+      --ink-soft: #7a6a4f;
+      --line: #d8c89f;
+      --gold: #d4b876;
+      --gold-deep: #b98e48;
+      --jade: #5f8575;
+      --jade-deep: #3f5f54;
+      --cinnabar: #a63f35;
+      --dark: #2b2117;
+      --white: #f8f3e6;
+      --white-soft: #cfc3a4;
+      --shadow: 0 10px 28px rgba(58, 46, 31, .14);
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    ul, ol { list-style: none; }
+    a { text-decoration: none; color: inherit; }
+    img, video { max-width: 100%; }
+    .container { width: min(1280px, 92%); margin: 0 auto; }
+
+    /* ---------- 通用按钮 ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 28px; border-radius: 999px; font-size: 15px;
+      letter-spacing: 2px; cursor: pointer; border: 1px solid transparent;
+      transition: all .25s ease; font-family: inherit;
+    }
+    .btn-ghost { background-color: transparent; border-color: var(--gold-deep); color: var(--gold-deep); }
+    .btn-ghost:hover { background-color: var(--gold-deep); color: var(--white); transform: translateY(-2px); }
+
+    /* ---------- 顶部导航 ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background-color: rgba(244, 238, 217, .95);
+      backdrop-filter: blur(6px); border-bottom: 1px solid var(--line);
+    }
+    .nav-bar {
+      width: min(1280px, 92%); margin: 0 auto; display: flex;
+      align-items: center; gap: 24px; height: 68px;
+    }
+    .nav-menu { display: flex; align-items: center; gap: 26px; }
+    .nav-item a {
+      font-size: 16px; color: var(--ink-soft); padding: 6px 2px;
+      position: relative; transition: color .25s;
+    }
+    .nav-item a::after {
+      content: ""; position: absolute; left: 0; bottom: -2px;
+      width: 0; height: 2px; background-color: var(--gold-deep); transition: width .25s;
+    }
+    .nav-item a:hover, .nav-item.active a { color: var(--jade-deep); }
+    .nav-item a:hover::after, .nav-item.active a::after { width: 100%; }
+    .nav-search {
+      margin-left: auto; display: flex; align-items: center;
+      background-color: var(--card); border: 1px solid var(--line);
+      border-radius: 999px; padding: 4px 4px 4px 16px;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .nav-search:focus-within { border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(185, 142, 72, .18); }
+    .nav-search input {
+      border: none; outline: none; background: transparent; font-family: inherit;
+      font-size: 14px; color: var(--ink); width: 180px;
+    }
+    .nav-search input::placeholder { color: var(--ink-soft); }
+    .search-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border: none; border-radius: 50%;
+      background-color: var(--jade); color: var(--white); cursor: pointer;
+      transition: background-color .25s, transform .25s;
+    }
+    .search-btn:hover { background-color: var(--jade-deep); transform: scale(1.08); }
+    .brand-logo {
+      font-size: 22px; font-weight: 700; letter-spacing: 5px;
+      color: var(--cinnabar); white-space: nowrap;
+    }
+
+    /* ---------- 通用板块 ---------- */
+    .section { width: min(1280px, 92%); margin: 64px auto; }
+    .section-title {
+      font-size: 28px; letter-spacing: 5px; color: var(--jade-deep); margin-bottom: 10px;
+    }
+    .section-title::after {
+      content: ""; display: block; width: 48px; height: 2px;
+      margin: 12px auto 0; background-color: var(--gold);
+    }
+
+    /* ---------- 搜索结果页 ---------- */
+    .search-head { margin-bottom: 28px; }
+    .search-summary { color: var(--ink-soft); font-size: 15px; margin-top: 8px; }
+    .search-summary strong { color: var(--cinnabar); }
+    .result-list { display: flex; flex-direction: column; gap: 18px; }
+    .result-item {
+      background-color: var(--card); border: 1px solid var(--line);
+      border-radius: 40px; padding: 30px 44px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .result-item:hover {
+      transform: translateY(-4px); border-color: var(--gold); box-shadow: var(--shadow);
+    }
+    .result-title { font-size: 19px; color: var(--jade-deep); margin-bottom: 6px; }
+    .result-meta { font-size: 13px; color: var(--gold-deep); letter-spacing: 1px; margin-bottom: 8px; }
+    .result-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .result-tag {
+      font-size: 12px; letter-spacing: 1px; color: #b98e48;
+      background: #f6f1e0; border: 1px solid #e6dcc0;
+      border-radius: 20px; padding: 3px 12px;
+    }
+    .result-excerpt { font-size: 15px; color: var(--ink-soft); }
+    .result-content {
+      font-size: 15px; line-height: 1.9; color: #444;
+      background: #fbf7ec; border-left: 3px solid #d4b876;
+      border-radius: 8px; padding: 12px 16px; margin: 10px 0;
+    }
+    .result-note { font-size: 14px; line-height: 1.8; color: #6b5f47; }
+    .result-note::before { content: "赏析 · "; color: #3a594e; font-weight: 500; }
+    .result-empty {
+      text-align: center; padding: 60px 20px; display: flex;
+      flex-direction: column; align-items: center; gap: 12px;
+    }
+    .empty-icon {
+      width: 64px; height: 64px; border-radius: 50%; background-color: var(--paper-2);
+      color: var(--gold-deep); font-size: 26px; display: flex; align-items: center;
+      justify-content: center; margin-bottom: 6px;
+    }
+    .empty-title { font-size: 18px; color: var(--ink); }
+    .empty-desc { color: var(--ink-soft); font-size: 14px; margin-bottom: 14px; }
+
+    /* ---------- 页脚 ---------- */
+    .site-footer {
+      margin-top: 72px; background-color: var(--dark); color: var(--white); padding: 52px 0 0;
+    }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; padding: 22px 0; font-size: 13px; color: var(--white-soft);
+    }
+    .footer-bottom-center { justify-content: center; }
+    .footer-copy, .footer-record { display: flex; align-items: center; gap: 6px; }
+
+    /* ---------- 回到顶部 / 轻提示 ---------- */
+    .back-top {
+      position: fixed; right: 28px; bottom: 32px; width: 44px; height: 44px;
+      border: 1px solid var(--line); border-radius: 50%; background-color: var(--card);
+      color: var(--jade-deep); font-size: 18px; cursor: pointer; box-shadow: var(--shadow);
+      opacity: 0; visibility: hidden; transform: translateY(12px); transition: all .25s; z-index: 90;
+    }
+    .back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-top:hover { background-color: var(--jade); color: var(--white); }
+    .toast {
+      position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%) translateY(16px);
+      padding: 10px 22px; border-radius: 999px; background-color: var(--jade-deep);
+      color: var(--white); font-size: 14px; letter-spacing: 1px;
+      opacity: 0; visibility: hidden; transition: all .25s; z-index: 120;
+    }
+    .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .nav-bar { flex-wrap: wrap; height: auto; padding: 12px 0; }
+      .nav-search { margin-left: 0; }
+    }
+    @media (max-width: 640px) {
+      .nav-menu { gap: 16px; flex-wrap: wrap; }
+      .nav-search input { width: 130px; }
+      .result-item { padding: 22px 26px; border-radius: 28px; }
+      .result-content { padding: 10px 12px; }
+      .footer-bottom { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body data-page="search">
+
+  <!-- ============ 顶部导航区 ============ -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="index.html">首页</a></li>
+        <li class="nav-item"><a href="find.html">发现</a></li>
+        <li class="nav-item"><a href="poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="classics.html">中华典籍</a></li>
+        <li class="nav-item"><a href="history.html">诗词故事</a></li>
+      </ul>
+
+      <form class="nav-search" id="searchForm" role="search">
+        <input type="text" id="searchInput" placeholder="请输入诗词、作者或名句" autocomplete="off" />
+        <button type="submit" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </form>
+
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+  <!-- ============ 搜索结果区 ============ -->
+  <main class="section search-section">
+    <div class="search-head">
+      <h1 class="section-title">搜索结果</h1>
+      <p class="search-summary" id="resultSummary">正在检索……</p>
+    </div>
+
+    <!-- 结果列表（JS 渲染） -->
+    <div class="result-list" id="resultList"></div>
+
+    <!-- 空状态 -->
+    <div class="result-empty" id="resultEmpty" style="display:none;">
+      <div class="empty-icon">诗</div>
+      <p class="empty-title">未找到相关篇目</p>
+      <p class="empty-desc">换个关键词试试，例如作者「李白」、题材「月」或名句「千里共婵娟」。</p>
+      <a href="index.html" class="btn btn-ghost">返回首页</a>
+    </div>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom footer-bottom-center">
+        <p class="footer-copy">
+          <span>©</span>
+          <span id="copyrightYear">2026</span>
+          <span>如梦令 · 古典诗词文化网站 版权所有</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ---------- 诗词数据库（内嵌，供站内搜索匹配） ---------- */
+    var POEM_DB = [
+      {
+        title: "静夜思", author: "李白", dynasty: "唐", genre: "五言绝句",
+        excerpt: "举头望明月，低头思故乡。",
+        content: "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+        tags: ["思乡怀人", "月夜"],
+        note: "以明月起兴，写尽客居他乡的绵绵乡愁。"
+      },
+      {
+        title: "蜀道难", author: "李白", dynasty: "唐", genre: "乐府诗",
+        excerpt: "蜀道之难，难于上青天。",
+        content: "噫吁嚱，危乎高哉！蜀道之难，难于上青天。",
+        tags: ["山水田园", "咏物言志"],
+        note: "雄奇奔放，极写蜀地山川的险峻与磅礴气势。"
+      },
+      {
+        title: "春望", author: "杜甫", dynasty: "唐", genre: "五言律诗",
+        excerpt: "感时花溅泪，恨别鸟惊心。",
+        content: "国破山河在，城春草木深。感时花溅泪，恨别鸟惊心。",
+        tags: ["怀古咏史", "思乡怀人"],
+        note: "忧国伤时，于乱离春色中寄托深沉家国之悲。"
+      },
+      {
+        title: "登高", author: "杜甫", dynasty: "唐", genre: "七言律诗",
+        excerpt: "无边落木萧萧下，不尽长江滚滚来。",
+        content: "风急天高猿啸哀，渚清沙白鸟飞回。无边落木萧萧下，不尽长江滚滚来。",
+        tags: ["山水田园", "思乡怀人"],
+        note: "悲凉壮阔，写尽秋日登高的身世飘零之感。"
+      },
+      {
+        title: "水调歌头·明月几时有", author: "苏轼", dynasty: "宋", genre: "词",
+        excerpt: "但愿人长久，千里共婵娟。",
+        content: "明月几时有？把酒问青天。但愿人长久，千里共婵娟。",
+        tags: ["思乡怀人", "月夜"],
+        note: "由中秋望月怀人归于旷达祝福，千古中秋绝唱。"
+      },
+      {
+        title: "声声慢", author: "李清照", dynasty: "宋", genre: "词",
+        excerpt: "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。",
+        content: "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。",
+        tags: ["思乡怀人", "咏物言志"],
+        note: "叠字开篇，铺写国破家亡后的孤凄心境。"
+      },
+      {
+        title: "山居秋暝", author: "王维", dynasty: "唐", genre: "五言律诗",
+        excerpt: "明月松间照，清泉石上流。",
+        content: "空山新雨后，天气晚来秋。明月松间照，清泉石上流。",
+        tags: ["山水田园"],
+        note: "诗中有画，勾勒出雨后山居的清幽宁静。"
+      },
+      {
+        title: "关雎", author: "佚名", dynasty: "先秦", genre: "诗经",
+        excerpt: "关关雎鸠，在河之洲。",
+        content: "关关雎鸠，在河之洲。窈窕淑女，君子好逑。",
+        tags: ["爱情", "咏物言志"],
+        note: "诗经首篇，以雎鸠和鸣起兴，抒写真挚爱慕。"
+      },
+      {
+        title: "登鹳雀楼", author: "王之涣", dynasty: "唐", genre: "五言绝句",
+        excerpt: "欲穷千里目，更上一层楼。",
+        content: "白日依山尽，黄河入海流。欲穷千里目，更上一层楼。",
+        tags: ["怀古咏史", "自然哲理"],
+        note: "写景开阔，寄寓站得高方能看得远的哲思。"
+      },
+      {
+        title: "送杜少府之任蜀州", author: "王勃", dynasty: "唐", genre: "五言律诗",
+        excerpt: "海内存知己，天涯若比邻。",
+        content: "城阙辅三秦，风烟望五津。海内存知己，天涯若比邻。",
+        tags: ["送别赠友"],
+        note: "一洗送别悲酸，尽显豁达真挚的友情。"
+      },
+      {
+        title: "饮酒·其五", author: "陶渊明", dynasty: "东晋", genre: "五言古诗",
+        excerpt: "采菊东篱下，悠然见南山。",
+        content: "结庐在人境，而无车马喧。采菊东篱下，悠然见南山。",
+        tags: ["山水田园", "咏物言志"],
+        note: "归隐田园，于悠然自得中见超然心境。"
+      },
+      {
+        title: "天净沙·秋思", author: "马致远", dynasty: "元", genre: "元曲",
+        excerpt: "夕阳西下，断肠人在天涯。",
+        content: "枯藤老树昏鸦，小桥流水人家，古道西风瘦马。夕阳西下，断肠人在天涯。",
+        tags: ["思乡怀人", "山水田园"],
+        note: "意象叠印，勾勒天涯游子的秋日羁旅之愁。"
+      },
+      {
+        title: "春晓", author: "孟浩然", dynasty: "唐", genre: "五言绝句",
+        excerpt: "春眠不觉晓，处处闻啼鸟。",
+        content: "春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。",
+        tags: ["山水田园", "咏物言志"],
+        note: "惜春爱春，写尽春日清晨的轻快与遐想。"
+      },
+      {
+        title: "相思", author: "王维", dynasty: "唐", genre: "五言绝句",
+        excerpt: "红豆生南国，春来发几枝。",
+        content: "红豆生南国，春来发几枝。愿君多采撷，此物最相思。",
+        tags: ["思乡怀人", "爱情"],
+        note: "借红豆寄相思，语浅情深。"
+      },
+      {
+        title: "江雪", author: "柳宗元", dynasty: "唐", genre: "五言绝句",
+        excerpt: "孤舟蓑笠翁，独钓寒江雪。",
+        content: "千山鸟飞绝，万径人踪灭。孤舟蓑笠翁，独钓寒江雪。",
+        tags: ["山水田园", "咏物言志"],
+        note: "寒江独钓，写尽孤寂高洁的人格写照。"
+      },
+      {
+        title: "游子吟", author: "孟郊", dynasty: "唐", genre: "五言古诗",
+        excerpt: "谁言寸草心，报得三春晖。",
+        content: "慈母手中线，游子身上衣。谁言寸草心，报得三春晖。",
+        tags: ["亲情友情"],
+        note: "以寸草春晖喻母爱，真挚动人。"
+      },
+      {
+        title: "枫桥夜泊", author: "张继", dynasty: "唐", genre: "七言绝句",
+        excerpt: "月落乌啼霜满天，江枫渔火对愁眠。",
+        content: "月落乌啼霜满天，江枫渔火对愁眠。姑苏城外寒山寺，夜半钟声到客船。",
+        tags: ["思乡怀人", "月夜"],
+        note: "夜半钟声，烘托羁旅途中的孤愁。"
+      },
+      {
+        title: "望庐山瀑布", author: "李白", dynasty: "唐", genre: "七言绝句",
+        excerpt: "飞流直下三千尺，疑是银河落九天。",
+        content: "日照香炉生紫烟，遥看瀑布挂前川。飞流直下三千尺，疑是银河落九天。",
+        tags: ["山水田园", "咏物言志"],
+        note: "夸张想象奇丽，尽显庐山瀑布的磅礴气势。"
+      },
+      {
+        title: "登乐游原", author: "李商隐", dynasty: "唐", genre: "五言绝句",
+        excerpt: "夕阳无限好，只是近黄昏。",
+        content: "向晚意不适，驱车登古原。夕阳无限好，只是近黄昏。",
+        tags: ["怀古咏史", "自然哲理"],
+        note: "惜叹美好黄昏，寓繁华易逝之感。"
+      },
+      {
+        title: "黄鹤楼", author: "崔颢", dynasty: "唐", genre: "七言律诗",
+        excerpt: "黄鹤一去不复返，白云千载空悠悠。",
+        content: "昔人已乘黄鹤去，此地空余黄鹤楼。黄鹤一去不复返，白云千载空悠悠。",
+        tags: ["怀古咏史", "思乡怀人"],
+        note: "吊古怀乡，气象苍茫，被推为唐人七律之名篇。"
+      },
+      {
+        title: "题西林壁", author: "苏轼", dynasty: "宋", genre: "七言绝句",
+        excerpt: "横看成岭侧成峰，远近高低各不同。",
+        content: "横看成岭侧成峰，远近高低各不同。不识庐山真面目，只缘身在此山中。",
+        tags: ["自然哲理", "山水田园"],
+        note: "借游山说理，揭示当局者迷的生活哲理。"
+      },
+      {
+        title: "泊船瓜洲", author: "王安石", dynasty: "宋", genre: "七言绝句",
+        excerpt: "春风又绿江南岸，明月何时照我还。",
+        content: "京口瓜洲一水间，钟山只隔数重山。春风又绿江南岸，明月何时照我还。",
+        tags: ["思乡怀人", "月夜"],
+        note: "一“绿”字传神，寄托归乡心切之情。"
+      },
+      {
+        title: "示儿", author: "陆游", dynasty: "宋", genre: "七言绝句",
+        excerpt: "王师北定中原日，家祭无忘告乃翁。",
+        content: "死去元知万事空，但悲不见九州同。王师北定中原日，家祭无忘告乃翁。",
+        tags: ["咏物言志", "爱国抒怀"],
+        note: "临终遗诗，至死不渝的爱国情怀。"
+      },
+      {
+        title: "夏日绝句", author: "李清照", dynasty: "宋", genre: "五言绝句",
+        excerpt: "生当作人杰，死亦为鬼雄。",
+        content: "生当作人杰，死亦为鬼雄。至今思项羽，不肯过江东。",
+        tags: ["咏物言志", "怀古咏史"],
+        note: "借项羽抒怀，铿锵有气节。"
+      },
+      {
+        title: "游园不值", author: "叶绍翁", dynasty: "宋", genre: "七言绝句",
+        excerpt: "春色满园关不住，一枝红杏出墙来。",
+        content: "应怜屐齿印苍苔，小扣柴扉久不开。春色满园关不住，一枝红杏出墙来。",
+        tags: ["山水田园", "咏物言志"],
+        note: "于小园春色中见蓬勃生机。"
+      },
+      {
+        title: "晓出净慈寺送林子方", author: "杨万里", dynasty: "宋", genre: "七言绝句",
+        excerpt: "接天莲叶无穷碧，映日荷花别样红。",
+        content: "毕竟西湖六月中，风光不与四时同。接天莲叶无穷碧，映日荷花别样红。",
+        tags: ["送别赠友", "山水田园"],
+        note: "绘尽西湖夏日荷花的绚烂景致。"
+      },
+      {
+        title: "蒹葭", author: "佚名", dynasty: "先秦", genre: "诗经",
+        excerpt: "蒹葭苍苍，白露为霜。",
+        content: "蒹葭苍苍，白露为霜。所谓伊人，在水一方。",
+        tags: ["爱情", "山水田园"],
+        note: "秋水伊人，可望难即，意境朦胧悠远。"
+      },
+      {
+        title: "观沧海", author: "曹操", dynasty: "东汉", genre: "四言乐府",
+        excerpt: "东临碣石，以观沧海。",
+        content: "东临碣石，以观沧海。水何澹澹，山岛竦峙。",
+        tags: ["咏物言志", "怀古咏史"],
+        note: "吞吐日月，抒发统一中原的雄心壮志。"
+      },
+      {
+        title: "山坡羊·潼关怀古", author: "张养浩", dynasty: "元", genre: "元曲",
+        excerpt: "兴，百姓苦；亡，百姓苦。",
+        content: "峰峦如聚，波涛如怒，山河表里潼关路。兴，百姓苦；亡，百姓苦。",
+        tags: ["怀古咏史"],
+        note: "吊古伤民，道出历代兴亡中的百姓疾苦。"
+      },
+      {
+        title: "悯农·其二", author: "李绅", dynasty: "唐", genre: "五言绝句",
+        excerpt: "谁知盘中餐，粒粒皆辛苦。",
+        content: "锄禾日当午，汗滴禾下土。谁知盘中餐，粒粒皆辛苦。",
+        tags: ["咏物言志"],
+        note: "体恤农务，劝人珍惜粮食。"
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var page = document.body.getAttribute('data-page');
+
+      /* 版权年份自动更新 */
+      var yearEl = document.getElementById('copyrightYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      /* 轻提示 */
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+      }
+
+      /* 搜索：提交跳转 search.html?q=；搜索页内实时过滤 */
+      var searchForm = document.getElementById('searchForm');
+      var searchInput = document.getElementById('searchInput');
+      if (searchForm && searchInput) {
+        if (page === 'search') {
+          var initQ = getQueryParam('q');
+          if (initQ) searchInput.value = initQ;
+        }
+        searchForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var keyword = searchInput.value.trim();
+          if (page !== 'search') {
+            if (!keyword) { showToast('请输入要搜索的诗词、作者或名句'); return; }
+            window.location.href = 'search.html?q=' + encodeURIComponent(keyword);
+            return;
+          }
+          /* 已在搜索页：直接按关键词渲染，并同步地址栏 */
+          renderResults(keyword);
+          if (history.replaceState) {
+            var url = keyword ? 'search.html?q=' + encodeURIComponent(keyword) : 'search.html';
+            history.replaceState(null, '', url);
+          }
+        });
+        /* 输入即搜：打字实时匹配对应诗词方框 */
+        if (page === 'search') {
+          searchInput.addEventListener('input', function () {
+            renderResults(searchInput.value.trim());
+          });
+        }
+      }
+
+      /* 搜索结果渲染 */
+      if (page === 'search') renderResults();
+
+      function getQueryParam(name) {
+        var params = new URLSearchParams(window.location.search);
+        return params.get(name) || '';
+      }
+
+      function renderResults(keyword) {
+        var q = (typeof keyword === 'string' ? keyword : getQueryParam('q')).trim();
+        var listEl = document.getElementById('resultList');
+        var emptyEl = document.getElementById('resultEmpty');
+        var summaryEl = document.getElementById('resultSummary');
+        if (!listEl || !summaryEl) return;
+
+        var results;
+        if (!q) {
+          results = POEM_DB.slice();
+          summaryEl.innerHTML = '共收录 <strong>' + results.length + '</strong> 篇经典诗词，可按作者、题材或名句筛选。';
+        } else {
+          var lowerQ = q.toLowerCase();
+          results = POEM_DB.filter(function (poem) {
+            var hay = [poem.title, poem.author, poem.dynasty, poem.genre, poem.excerpt,
+              poem.content, (poem.tags || []).join(' '), poem.note || '']
+              .join(' ').toLowerCase();
+            return hay.indexOf(lowerQ) !== -1;
+          });
+          summaryEl.innerHTML = '找到 <strong>' + results.length + '</strong> 条与「' + escapeHtml(q) + '」相关的结果';
+        }
+
+        listEl.innerHTML = '';
+        if (results.length === 0) { emptyEl.style.display = 'flex'; return; }
+        emptyEl.style.display = 'none';
+
+        results.forEach(function (poem) {
+          var item = document.createElement('div');
+          item.className = 'result-item';
+          var tagsHtml = (poem.tags || []).map(function (t) {
+            return '<span class="result-tag">' + escapeHtml(t) + '</span>';
+          }).join('');
+          item.innerHTML =
+            '<h3 class="result-title">' + escapeHtml(poem.title) + '</h3>' +
+            '<p class="result-meta">' + escapeHtml(poem.author) + ' · ' + escapeHtml(poem.dynasty) + ' · ' + escapeHtml(poem.genre) + '</p>' +
+            '<div class="result-tags">' + tagsHtml + '</div>' +
+            '<p class="result-excerpt">' + escapeHtml(poem.excerpt) + '</p>' +
+            '<div class="result-content">' + escapeHtml(poem.content) + '</div>' +
+            (poem.note ? '<p class="result-note">' + escapeHtml(poem.note) + '</p>' : '');
+          listEl.appendChild(item);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
+
+      /* 回到顶部 */
+      var backTop = document.getElementById('backTop');
+      function toggleBackTop() {
+        if (!backTop) return;
+        if (window.scrollY > 300) backTop.classList.add('show');
+        else backTop.classList.remove('show');
+      }
+      window.addEventListener('scroll', toggleBackTop, { passive: true });
+      if (backTop) backTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* 导航当前项高亮 */
+      var navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(function (item) {
+        var link = item.querySelector('a');
+        if (link && link.getAttribute('href') === location.pathname.split('/').pop()) {
+          navItems.forEach(function (i) { i.classList.remove('active'); });
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

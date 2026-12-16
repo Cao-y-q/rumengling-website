@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>破阵子 · 如梦令古典诗词文化</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .poet-wrap{max-width:1000px;margin:0 auto;padding:0 20px;}
+
+    /* 诗题与原文 */
+    .pv-poem{position:relative;margin:24px auto 28px;max-width:1180px;border-radius:14px;overflow:hidden;padding:56px 48px 48px;color:#f7f1dd;box-shadow:0 8px 28px rgba(58,46,31,.22);}
+    .pv-poem .era-tag{display:inline-block;font-size:13px;letter-spacing:3px;color:#f7f1dd;border:1px solid rgba(247,241,221,.65);border-radius:4px;padding:4px 14px;margin-bottom:18px;background:rgba(58,46,31,.25);}
+    .pv-poem h1{font-size:40px;letter-spacing:8px;font-weight:500;margin:0 0 8px;text-shadow:0 2px 10px rgba(0,0,0,.4);}
+    .pv-poem .author{font-size:15px;letter-spacing:2px;color:rgba(247,241,221,.9);margin:0 0 26px;}
+    .pv-poem .verse{font-size:19px;line-height:2.3;letter-spacing:3px;text-indent:0;margin:0;text-shadow:0 1px 6px rgba(0,0,0,.35);}
+    .pv-poem .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+    .pv-poem .tools span{font-size:13px;letter-spacing:2px;color:#f7f1dd;border:1px solid rgba(247,241,221,.55);border-radius:20px;padding:5px 16px;background:rgba(58,46,31,.22);}
+
+    /* 分块卡片 */
+    .pv-card{background:#fff;border-radius:12px;padding:34px 38px;margin-bottom:24px;box-shadow:0 4px 16px rgba(58,46,31,.12);}
+    .pv-card-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+    .pv-icon{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b08d4f;background:rgba(176,141,79,.12);border:1px solid #b08d4f;}
+    .pv-card-head h2{font-size:22px;letter-spacing:4px;font-weight:500;color:#b08d4f;margin:0;}
+    .pv-card p{font-size:15.5px;line-height:2.1;color:#5a4a33;margin:0 0 14px;text-indent:2em;}
+    .pv-card p:last-child{margin-bottom:0;}
+    .pv-note{margin:0 0 12px;padding-left:14px;border-left:2px solid #d8c9a3;}
+    .pv-note b{color:#b08d4f;font-weight:500;}
+    .pv-trans{background:#f2ecdb;border-left:3px solid #b08d4f;border-radius:0 8px 8px 0;padding:20px 24px;font-size:16px;line-height:2.1;color:#3a2e1f;}
+    .pv-quote{background:#f2ecdb;border-left:3px solid #b08d4f;border-radius:0 8px 8px 0;padding:20px 24px;font-size:16px;line-height:2;color:#3a2e1f;}
+    .pv-quote .src{display:block;margin-top:10px;font-size:13px;color:#6b5a42;text-align:right;}
+
+    /* 视频播放器：居中，16:9，与诗题卡协调 */
+    .pv-video{max-width:960px;margin:28px auto 12px;padding:0 20px;}
+    .pv-player{width:100%;aspect-ratio:16/9;border-radius:14px;object-fit:cover;display:block;box-shadow:0 8px 28px rgba(58,46,31,.22);background:#1f1812;}
+    .pv-video-empty{width:100%;aspect-ratio:16/9;border:2px dashed #d4b876;border-radius:14px;background:linear-gradient(180deg,#f4eed9,#ece1c2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#9c8863;font-size:14px;letter-spacing:2px;}
+
+    @media(max-width:760px){
+      .pv-poem{padding:38px 24px;}
+      .pv-poem h1{font-size:30px;letter-spacing:5px;}
+      .pv-card{padding:24px 20px;}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="./index.html">首页</a></li>
+        <li class="nav-item"><a href="./find.html">发现</a></li>
+        <li class="nav-item active"><a href="./poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="./classics.html">中华典籍</a></li>
+        <li class="nav-item"><a href="./history.html">诗词故事</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="请输入诗词" />
+        <button type="button" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+  <!-- ============ 顶部视频介绍区 ============ -->
+  <section class="pv-video">
+    <video class="pv-player" controls playsinline preload="metadata"
+           src="vedios/po-zhenzi.mp4"
+           poster="images/rec_jinge.jpg"
+           onerror="var e=this.error;var msg=!e?'文件未找到':(e.code===2?'网络/文件读取失败':(e.code===3?'视频解码中断':(e.code===4?'视频格式不支持，请转成 H.264 编码的 mp4':'加载失败')));this.style.display='none';var f=document.getElementById('pz-video-fallback');f.style.display='flex';f.querySelector('.fb-msg').textContent='错误：'+msg+'（audio/po-zhenzi.mp4）';"></video>
+    <div id="pz-video-fallback" class="pv-video-empty" style="display:none;">
+      <div>视频区域 · 待嵌入</div>
+      <div class="fb-msg" style="font-size:12.5px;letter-spacing:2px;">请将视频放到 audio/po-zhenzi.mp4</div>
+    </div>
+  </section>
+
+  <!-- ============ 诗题与原文 ============ -->
+  <section class="pv-poem" style="background:linear-gradient(180deg,rgba(58,46,31,.30),rgba(58,46,31,.72)),url('images/pozhenzi.jpg') center / cover no-repeat;">
+    <span class="era-tag">宋代 · 词牌</span>
+    <h1>破阵子</h1>
+    <p class="author">辛弃疾 · 为陈同甫赋壮词以寄之</p>
+    <p class="verse">
+      醉里挑灯看剑，梦回吹角连营。<br/>
+      八百里分麾下炙，五十弦翻塞外声，沙场秋点兵。<br/>
+      马作的卢飞快，弓如霹雳弦惊。<br/>
+      了却君王天下事，赢得生前身后名。可怜白发生！
+    </p>
+    <div class="tools"><span>注释</span><span>译文</span><span>赏析</span><span>名句</span><span>点评</span></div>
+  </section>
+
+  <main class="poet-wrap">
+
+    <!-- 注释 -->
+    <div class="pv-card">
+      <div class="pv-card-head">
+        <span class="pv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.6" fill="currentColor"/></svg></span>
+        <h2>注释</h2>
+      </div>
+      <div class="pv-note"><b>破阵子：</b>词牌名。</div>
+      <div class="pv-note"><b>陈同甫：</b>陈亮，字同甫，辛弃疾的挚友，力主抗金。</div>
+      <div class="pv-note"><b>挑灯：</b>拨动灯芯，使灯更亮。</div>
+      <div class="pv-note"><b>梦回：</b>梦中回到。吹角连营，各个军营接连响起号角声。</div>
+      <div class="pv-note"><b>八百里：</b>牛名，这里指犒劳军士的牛肉。麾下，军旗之下，指部下。炙，烤肉。</div>
+      <div class="pv-note"><b>五十弦：</b>瑟，泛指各种乐器。翻，演奏。塞外声，边塞军旅乐曲。</div>
+      <div class="pv-note"><b>的卢：</b>一种烈性快马，相传刘备曾乘的卢马跃过檀溪。</div>
+      <div class="pv-note"><b>霹雳：</b>惊雷，形容弓弦响声。</div>
+      <div class="pv-note"><b>了却：</b>完成。天下事，指收复中原、统一国家的大业。</div>
+      <div class="pv-note"><b>可怜：</b>可惜。</div>
+    </div>
+
+    <!-- 译文 -->
+    <div class="pv-card">
+      <div class="pv-card-head">
+        <span class="pv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/><path d="M8 13h8M8 16h5"/></svg></span>
+        <h2>译文</h2>
+      </div>
+      <div class="pv-trans">
+        醉梦里挑亮灯火端详宝剑，梦中回到号角声接连响起的军营。<br/>
+        把烤牛肉分给部下享用，各种乐器奏起边塞的战歌，秋日的战场上正在检阅兵马。<br/>
+        战马像的卢一样飞驰，弓弦响声如同惊雷，令人心惊。<br/>
+        一心想替君王完成收复天下的大业，赢得生前死后的美名。可叹的是，如今白发已经生出！
+      </div>
+    </div>
+
+    <!-- 赏析 -->
+    <div class="pv-card">
+      <div class="pv-card-head">
+        <span class="pv-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3-5 3 1.4-5.8L4 9.3l5.8-.7L12 3z"/></svg></span>
+        <h2>赏析</h2>
+      </div>
+      <p>这首词题为“壮词”，前九句极力铺写沙场征战的豪壮：挑灯看剑、梦回连营、分炙奏乐、秋点兵马、马驰弓鸣，一幕幕都是词人记忆中理想的军旅生活，笔力雄健，声情激昂。</p>
+      <p>结句“可怜白发生”陡然一转，从梦中的万丈豪情跌回现实：壮志未酬，白发已生。一扬一抑之间，把报国无门、岁月蹉跎的悲愤压在最后五字，形成强烈的反差，正是辛词豪放中见沉郁的本色。</p>
+      <div class="pv-quote">醉里挑灯看剑，梦回吹角连营。<span class="src">——辛弃疾《破阵子·为陈同甫赋壮词以寄之》</span></div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>如梦令 · 传承中华古典诗词文化</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

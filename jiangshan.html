@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江山秋色图</title>
+<style>
+:root{
+  --paper:#f2ecdb;--ink:#3a2e1f;--ink-light:#6b5a42;
+  --gold:#b08d4f;--gold-light:#d4b876;--line:#d8c9a3;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(176,141,79,.08), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(94,139,106,.08), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  color:var(--ink);min-height:100vh;
+}
+a{text-decoration:none;color:inherit;}
+
+.back-btn{
+  position:fixed;top:24px;left:24px;z-index:99;
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,251,238,.92);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(58,46,31,.18);transition:all .25s ease;
+}
+.back-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+.back-btn svg{width:22px;height:22px;}
+
+.wrap{max-width:1100px;margin:0 auto;padding:70px 24px 60px;}
+
+.card{
+  background:#fff;border-radius:6px;overflow:hidden;
+  box-shadow:0 4px 14px rgba(58,46,31,.15);
+  display:grid;grid-template-columns:1fr 1.3fr;gap:0;
+  margin-bottom:30px;
+}
+.card.reverse{grid-template-columns:1.3fr 1fr;}
+.card .pic{min-height:280px;background-size:cover;background-position:center;}
+.pic-1{background:url("https://aka.doubaocdn.com/l/nQVMbNuBwP") center/cover no-repeat;}
+.pic-2{background:url("https://aka.doubaocdn.com/l/v9giumRoRw") center/cover no-repeat;}
+.pic-3{background:url("https://aka.doubaocdn.com/l/yUcJoxphtz") center/cover no-repeat;}
+
+.card .txt{padding:36px 38px;display:flex;flex-direction:column;justify-content:center;}
+.card h2{font-size:24px;letter-spacing:5px;color:#9c5a4a;font-weight:500;margin-bottom:16px;}
+.card .txt p{font-size:15px;line-height:2;color:var(--ink-light);margin-bottom:14px;}
+.quote{
+  border-left:3px solid var(--gold);background:#faf5e6;
+  padding:14px 18px;font-size:14px;line-height:1.9;color:var(--ink-light);border-radius:0 4px 4px 0;
+}
+
+@media (max-width:800px){
+  .card,.card.reverse{grid-template-columns:1fr;}
+  .card .pic{min-height:200px;}
+}
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="find.html" title="返回发现页">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="15 18 9 12 15 6"></polyline>
+  </svg>
+</a>
+
+<div class="wrap">
+ <div class="page-title">
+  <h1>江山秋色图</h1>
+  <p>宋代 · 青绿山水长卷 · 秋山明秀</p>
+  <div class="divider"></div>
+</div>
+   
+
+  <section class="card">
+    <div class="pic pic-1"></div>
+    <div class="txt">
+      <h2>秋山入卷</h2>
+      <p>全卷描绘秋日江山，群山层叠，红叶点染于苍松之间。山势或高或低，或断或连，云气穿行其中，使画面呼吸有致。</p>
+      <div class="quote">秋山明净而如妆，正是此卷最得神韵之处。</div>
+    </div>
+  </section>
+
+  <section class="card reverse">
+    <div class="txt">
+      <h2>笔法精谨</h2>
+      <p>画家以细笔勾勒山石树木，皴法细密，设色以石绿、赭石为主，清丽而不艳俗。楼阁、舟桥、人物皆一丝不苟。</p>
+      <div class="quote">青绿山水自唐入宋，至赵伯驹兄弟而别开清雅一格。</div>
+    </div>
+    <div class="pic pic-2"></div>
+  </section>
+
+  <section class="card">
+    <div class="pic pic-3"></div>
+    <div class="txt">
+      <h2>可游可居</h2>
+      <p>山间有小径蜿蜒，水边有亭台临水，行旅之人或策杖、或泛舟，把大好江山化作可以驻足、可以栖居的家园。</p>
+      <div class="quote">山水之妙，不在远望，而在可游可居之间。</div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

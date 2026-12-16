@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古典诗词文化 · 典籍长廊</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Ma+Shan+Zheng&display=swap">
+<style>
+/* ============================================================
+   gallery 页面内嵌样式（作用域：.poetry-gallery 及其内部）
+   ============================================================ */
+html{ scroll-behavior:smooth; }
+.poetry-gallery{
+  --paper:#f3eee1;
+  --paper-deep:#ece4d2;
+  --ink:#2c3a30;
+  --green:#2f4a3a;
+  --green-deep:#22372b;
+  --gold:#b79255;
+  --seal:#a63226;
+  --text:#4a463c;
+  --text-light:#6b6557;
+  --line:#c9bd9e;
+  position:relative;
+  width:100%;
+  min-height:100vh;
+  padding:96px 5% 64px;
+  background:var(--paper);
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+  color:var(--text);
+  box-sizing:border-box;
+}
+
+/* ---------- 左上角三角形返回按钮 ---------- */
+.pg-back{
+  position:absolute;
+  top:28px;
+  left:5%;
+  width:46px;
+  height:46px;
+  border:none;
+  border-radius:10px;
+  background:var(--green);
+  box-shadow:0 4px 12px rgba(34,55,43,.28);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background .25s, transform .25s;
+  z-index:20;
+}
+.pg-back:hover{ background:var(--green-deep); transform:translateX(-3px); }
+.pg-back svg{ width:20px; height:20px; }
+
+/* ---------- 区域标题 ---------- */
+.pg-head{ text-align:center; margin-bottom:30px; }
+.pg-head .pg-kicker{
+  display:inline-block;
+  font-size:14px;
+  letter-spacing:.5em;
+  color:var(--gold);
+  margin-bottom:12px;
+  padding-left:.5em;
+}
+.pg-head h2{
+  margin:0;
+  font-size:34px;
+  font-weight:900;
+  color:var(--green-deep);
+  letter-spacing:.18em;
+}
+.pg-head .pg-sub{
+  margin-top:14px;
+  font-size:15px;
+  color:var(--text-light);
+  letter-spacing:.12em;
+}
+.pg-head .pg-rule{
+  width:120px; height:2px;
+  margin:20px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+/* ---------- 顶部锚点导航 ---------- */
+.pg-nav{
+  position:sticky;
+  top:0;
+  z-index:15;
+  max-width:1280px;
+  margin:0 auto 36px;
+  padding:14px 8px;
+  background:rgba(243,238,225,.95);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 26px;
+}
+.pg-nav a{
+  position:relative;
+  text-decoration:none;
+  color:var(--green-deep);
+  font-size:15px;
+  letter-spacing:.12em;
+  padding:4px 2px;
+  transition:color .25s;
+}
+.pg-nav a::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:-2px;
+  width:0; height:2px;
+  background:var(--gold);
+  transition:width .25s;
+}
+.pg-nav a:hover{ color:var(--gold); }
+.pg-nav a:hover::after{ width:100%; }
+
+/* ---------- 卡片网格（单列横排，不并排） ---------- */
+.pg-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:26px;
+  max-width:1280px;
+  margin:0 auto;
+}
+
+/* ---------- 单张卡片 ---------- */
+.pg-card{
+  position:relative;
+  display:flex;
+  border-radius:6px;
+  overflow:hidden;
+  background:var(--paper-deep);
+  box-shadow:0 8px 22px rgba(60,50,30,.18);
+  border:1px solid rgba(180,165,125,.35);
+  scroll-margin-top:96px;
+  transition:transform .3s, box-shadow .3s;
+}
+.pg-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 34px rgba(60,50,30,.28);
+}
+
+/* 左侧深绿色标题栏 */
+.pg-card .pg-side{
+  flex:0 0 190px;
+  background:var(--green);
+  color:#f1ead6;
+  padding:28px 22px;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.pg-card .pg-side .pg-num{
+  font-size:13px;
+  letter-spacing:.35em;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+.pg-card .pg-side h3{
+  margin:0 0 8px;
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:.12em;
+  line-height:1.2;
+}
+.pg-card .pg-side .pg-era{
+  font-size:13px;
+  color:#d8cdb0;
+  letter-spacing:.15em;
+  line-height:1.7;
+}
+
+/* 右侧正文 */
+.pg-card .pg-body{
+  flex:1;
+  padding:26px 54px 24px 24px;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.pg-body .pg-desc{
+  font-size:14px;
+  line-height:1.9;
+  color:var(--text);
+  margin:0;
+  text-align:justify;
+}
+.pg-body .pg-quote{
+  font-size:13.5px;
+  color:var(--green);
+  border-left:2px solid var(--gold);
+  padding-left:10px;
+  line-height:1.7;
+}
+
+/* ---------- 配图区 ---------- */
+.pg-imgs{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  margin-top:auto;
+  padding-top:4px;
+}
+.pg-imgs.cols-2{ grid-template-columns:repeat(2,1fr); }
+.pg-imgs.cols-3{ grid-template-columns:repeat(3,1fr); }
+.pg-img{
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  display:block;
+  border-radius:4px;
+  border:1px solid rgba(180,165,125,.4);
+  background:var(--paper-deep);
+}
+
+/* 红色印章 */
+.pg-card .pg-seal{
+  position:absolute;
+  top:16px;
+  right:16px;
+  width:38px;
+  height:38px;
+  background:var(--seal);
+  color:#f7eedf;
+  font-family:"Ma Shan Zheng","Noto Serif SC",serif;
+  font-size:15px;
+  line-height:1.15;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-radius:4px;
+  box-shadow:0 2px 6px rgba(166,50,38,.4);
+  z-index:3;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:600px){
+  .poetry-gallery{ padding:80px 5% 40px; }
+  .pg-card{ flex-direction:column; }
+  .pg-card .pg-side{ flex:none; width:100%; padding:20px 22px; }
+  .pg-imgs.cols-3{ grid-template-columns:1fr; }
+  .pg-head h2{ font-size:26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     内容卡片区（八个栏目展示区）
+     ============================================================ -->
+<section class="poetry-gallery">
+
+  <!-- 左上角三角形返回按钮 -->
+  <button class="pg-back" type="button" onclick="location.href='index.html'" aria-label="返回首页">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M15 4 L7 12 L15 20" stroke="#f1ead6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="pg-head">
+    <span class="pg-kicker">典籍长廊</span>
+    <h2>诗词文赋 · 八览胜境</h2>
+    <p class="pg-sub">溯洄千年文脉，于笔墨山水间寻历代诗人之精神共鸣</p>
+    <div class="pg-rule"></div>
+  </div>
+
+  <!-- 顶部锚点导航 -->
+  <nav class="pg-nav">
+    <a href="#g-tang">唐诗</a>
+    <a href="#g-song">宋词</a>
+    <a href="#g-yuan">元曲</a>
+    <a href="#g-wenyan">文言文</a>
+    <a href="#g-dianji">典籍</a>
+    <a href="#g-poet">诗人</a>
+    <a href="#g-painting">历史名画</a>
+    <a href="#g-story">历史故事</a>
+  </nav>
+
+  <div class="pg-grid">
+
+    <!-- 01 唐诗 -->
+    <article class="pg-card" id="g-tang">
+      <div class="pg-side">
+        <span class="pg-num">壹 · 01</span>
+        <h3>唐诗</h3>
+        <span class="pg-era">盛唐气象 · 李杜</span>
+      </div>
+      <div class="pg-body">
+        <p class="pg-desc">格律臻于完备，山水边塞、送别怀古各极其致；李白飘逸、杜甫沉郁，撑起中国古典诗歌之巅，万千名句传诵至今。</p>
+        <p class="pg-quote">「大鹏一日同风起，扶摇直上九万里」</p>
+        <div class="pg-imgs">
+          <img class="pg-img" src="images/tang.jpg" alt="唐诗山水图">
+        </div>
+      </div>
+      <div class="pg-seal">唐<br>诗</div>
+    </article>
+
+    <!-- 02 宋词 -->
+    <article class="pg-card" id="g-song">
+      <div class="pg-side">
+        <span class="pg-num">贰 · 02</span>
+        <h3>宋词</h3>
+        <span class="pg-era">婉约豪放 · 两宋</span>
+      </div>
+      <div class="pg-body">
+        <p class="pg-desc">倚声填词，长短句错落有致；柳李婉约写尽儿女情长，苏辛豪放荡开家国襟怀，词境别开生面，与唐诗双峰并峙。</p>
+        <p class="pg-quote">「但愿人长久，千里共婵娟」</p>
+        <div class="pg-imgs">
+          <img class="pg-img" src="images/song.jpg" alt="宋词江南图">
+        </div>
+      </div>
+      <div class="pg-seal">宋<br>词</div>
+    </article>
+
+    <!-- 03 元曲 -->
+    <article class="pg-card" id="g-yuan">
+      <div class="pg-side">
+        <span class="pg-num">叁 · 03</span>
+        <h3>元曲</h3>
+        <span class="pg-era">曲韵俗情 · 金元</span>
+      </div>
+      <div class="pg-body">
+        <p class="pg-desc">散曲与杂剧并兴，语言通俗活泼，于市井人情、山林隐逸间寄不平之叹；关汉卿、马致远等大家，留下许多脍炙人口的篇章。</p>
+        <p class="pg-quote">「枯藤老树昏鸦，小桥流水人家」</p>
+        <div class="pg-imgs">
+          <img class="pg-img" src="images/yuan.jpg" alt="元曲秋思图">
+        </div>
+      </div>
+      <div class="pg-seal">元<br>曲</div>
+    </article>
+
+    <!-- 04 文言文 -->
+    <article class="pg-card" id="g-wenyan">
+      <div class="pg-side">
+        <span class="pg-num">肆 · 04</span>
+        <h3>文言文</h3>
+        <span class="pg-era">文言精粹 · 历代</span>
+      </div>
+      <div class="pg-body">
+        <p class="pg-desc">文言精炼典雅，记事说理、写景抒情皆成篇章；《论语》《史记》与唐宋八大家之文，层层相承，铸就千年文章文脉。</p>
+        <p class="pg-quote">「先天下之忧而忧，后天下之乐而乐」</p>
+        <div class="pg-imgs cols-2">
+          <img class="pg-img" src="images/A1.jpg" alt="文言书卷图">
+          <img class="pg-img" src="images/A2.jpg" alt="古书房图">
+        </div>
+      </div>
+      <div class="pg-seal">文<br>言</div>
+    </article>
+
+    <!-- 05 典籍 -->
+    <article class="pg-card" id="g-dianji">
+      <div class="pg-side">
+        <span class="pg-num">伍 · 05</span>
+        <h3>典籍</h3>
+        <span class="pg-era">经史子集 · 典藏</span>
+      </div>
+      <div class="pg-body">
+        <p class="pg-desc">经史子集卷帙浩繁，《诗经》《楚辞》《文选》《文心雕龙》等历代典籍，保存了诗文精粹与文学批评，是国学的源头宝库。</p>
+        <p class="pg-quote">「文章千古事，得失寸心知」</p>
+        <div class="pg-imgs">
+          <img class="pg-img" src="images/dianji.jpg" alt="古籍典藏图">
+        </div>
+      </div>
+      <div class="pg-seal">典<br>籍</div>
+    </article>
+
+    <!-- 06 诗人 -->
+    <article class="pg-card" id="g-poet">
+      <div class="pg-side">
+        <span class="pg-num">陆 · 06</span>
+        <h3>诗人</h3>
+        <span class="pg-era">名家荟萃 · 千古</span>
+      </div>
+      <div class="pg-body">
+        <p class="pg-desc">自屈原、陶潜至李杜苏辛，历代名家以诗立心；风格各异，或飘逸、或沉郁、或恬淡，在山河岁月中留下千古身影与精神图谱。</p>
+        <p class="pg-quote">「李杜文章在，光焰万丈长」</p>
+        <div class="pg-imgs">
+          <img class="pg-img" src="images/poet_liqingzhao.jpg" alt="古代诗人图">
+        </div>
+      </div>
+      <div class="pg-seal">诗<br>人</div>
+    </article>
+
+    <!-- 07 历史名画 -->
+    <article class="pg-card" id="g-painting">
+      <div class="pg-side">
+        <span class="pg-num">柒 · 07</span>
+        <h3>历史名画</h3>
+        <span class="pg-era">丹青长卷 · 国风</span>
+      </div>
+      <div class="pg-body">
+        <p class="pg-desc">青绿山水、文人墨戏、人物风俗，画卷与诗文相映；咫尺之间存丘林云烟，见历代审美情趣与时代气象，亦可与诗作互为印证。</p>
+        <p class="pg-quote">「江山无限景，都聚一图中」</p>
+        <div class="pg-imgs cols-3">
+          <img class="pg-img" src="images/A3.jpg" alt="历史名画一">
+          <img class="pg-img" src="images/A4.jpg" alt="历史名画二">
+          <img class="pg-img" src="images/A5.jpg" alt="历史名画三">
+        </div>
+      </div>
+      <div class="pg-seal">画<br>卷</div>
+    </article>
+
+    <!-- 08 历史故事 -->
+    <article class="pg-card" id="g-story">
+      <div class="pg-side">
+        <span class="pg-num">捌 · 08</span>
+        <h3>历史故事</h3>
+        <span class="pg-era">诗中故实 · 流传</span>
+      </div>
+      <div class="pg-body">
+        <p class="pg-desc">诗人生平、交游唱和、典故传说，藏于史书笔记与诗话集录；一曲一故实，可窥诗人襟抱与所处时代的风云变幻。</p>
+        <p class="pg-quote">「旧时王谢堂前燕，飞入寻常百姓家」</p>
+        <div class="pg-imgs cols-2">
+          <img class="pg-img" src="images/A6.jpg" alt="历史故事一">
+          <img class="pg-img" src="images/A7.jpg" alt="历史故事二">
+        </div>
+      </div>
+      <div class="pg-seal">故<br>事</div>
+    </article>
+
+  </div>
+</section>
+
+<script>
+  // 进入页面时按 hash 定位到对应卡片
+  (function () {
+    var hash = location.hash;
+    if (hash) {
+      var el = document.querySelector(hash);
+      if (el) {
+        setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>

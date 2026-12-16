@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如梦令 · 古典诗词文化</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ===== 首页===== */
+    .home-video {
+      width: min(1280px, 92%);
+      margin: 32px auto 24px;
+      padding: 0;
+    }
+    .home-video-player {
+      width: 100%;
+      height: 560px;
+      border-radius: 16px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 6px 24px rgba(58, 46, 31, .18);
+      background: #1f1812;
+    }
+    .home-video-empty {
+      width: 100%;
+      height: 560px;
+      border: 2px dashed var(--gold);
+      border-radius: 16px;
+      background: linear-gradient(180deg, var(--paper), var(--paper-2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+    .home-video-empty .fb-msg {
+      font-size: 12.5px;
+      letter-spacing: 2px;
+    }
+    @media (max-width: 900px) {
+      .home-video { padding: 0 24px; }
+    }
+    @media (max-width: 768px) {
+      .home-video-player,
+      .home-video-empty { height: 320px; }
+    }
+
+    /* ===== 本次调整：大标题下小标题向右移，与整体版式协调 ===== */
+    .banner-desc {
+      align-self: flex-end;
+      margin: 18px 7% 0 0;
+      max-width: 56%;
+      text-align: left;
+    }
+    @media (max-width: 768px) {
+      .banner-desc {
+        align-self: center;
+        margin: 18px 0 0;
+        max-width: 88%;
+        text-align: center;
+      }
+    }
+
+    /* ===== 经典篇目速览表格（内嵌） ===== */
+    .poems-table-section {
+      padding: 60px 20px;
+      background-color: #f8f4e4;
+    }
+    .table-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow-x: auto;
+    }
+    .poem-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #fffbf0;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(80, 100, 80, 0.12);
+      overflow: hidden;
+    }
+    .poem-table th {
+      background-color: #3a594e;
+      color: #fff;
+      padding: 18px 16px;
+      text-align: left;
+      font-weight: 500;
+      font-size: 17px;
+    }
+    .poem-table td {
+      padding: 16px;
+      border-bottom: 1px solid #e6ddc4;
+      color: #444;
+      font-size: 16px;
+    }
+    .poem-table .cell-title {
+      color: #3a594e;
+      font-weight: 500;
+    }
+    .poem-table tbody tr:hover {
+      background-color: #f6f1e0;
+    }
+
+    /* ===== 诗词题材 + 读诗五步法 双栏（内嵌） ===== */
+    .lists-row {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .list-col {
+      counter-reset: step;
+      background: #fffbf0;
+      padding: 36px 32px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(80, 100, 80, 0.08);
+      border: 1px solid #e9dfc7;
+    }
+    .list-col .section-title {
+      font-size: 28px;
+      color: #3a594e;
+      position: relative;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+    .list-col .section-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 60px;
+      height: 3px;
+      background: #d4b87a;
+    }
+    .theme-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .theme-item {
+      padding: 10px 0 10px 28px;
+      position: relative;
+      font-size: 16px;
+      color: #554f42;
+    }
+    .theme-item::before {
+      content: "●";
+      color: #d4b87a;
+      position: absolute;
+      left: 0;
+      top: 8px;
+    }
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .step-item {
+      padding: 10px 0 10px 48px;
+      position: relative;
+      font-size: 16px;
+      color: #554f42;
+    }
+    .step-item::before {
+      content: counter(step);
+      counter-increment: step;
+      width: 36px;
+      height: 36px;
+      background: #3a594e;
+      color: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: absolute;
+      left: 0;
+      top: 6px;
+    }
+
+    /* ===== 留言订阅表单（内嵌） ===== */
+    .message-section {
+      padding: 60px 20px;
+      background-color: #f8f4e4;
+    }
+    .message-form {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fffbf0;
+      padding: 36px;
+      border-radius: 16px;
+      border: 1px solid #e9dfc7;
+      box-shadow: 0 4px 16px rgba(80, 100, 80, 0.08);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-field label,
+    .form-field legend {
+      font-size: 15px;
+      color: #3a594e;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      padding: 12px 14px;
+      border: 1px solid #e0d5bb;
+      border-radius: 10px;
+      background: #f6f1e0;
+      font-size: 16px;
+      color: #444;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: #b8a26c;
+    }
+    .form-radio-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .radio-inline {
+      margin-right: 18px;
+      cursor: pointer;
+    }
+    .form-agree {
+      margin: 20px 0;
+    }
+    .checkbox-inline {
+      cursor: pointer;
+      color: #554f42;
+    }
+    .form-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: #3a594e;
+      color: #fff;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #b88c48;
+      border: 1px solid #d4b87a;
+    }
+
+    /* ===== 响应式适配（内嵌） ===== */
+    @media (max-width: 768px) {
+      .lists-row { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="index">
+
+  <!-- ============ 顶部导航区 ============ -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item active"><a href="index.html">首页</a></li>
+        <li class="nav-item"><a href="find.html">发现</a></li>
+        <li class="nav-item"><a href="poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="classics.html">中华典籍</a></li>
+        <li class="nav-item"><a href="history.html">诗词故事</a></li>
+      </ul>
+
+      <form class="nav-search" id="searchForm" role="search">
+        <input type="text" id="searchInput" placeholder="请输入诗词、作者或名句" autocomplete="off" />
+        <button type="submit" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </form>
+
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+  <!-- ============ 轮播 Banner ============ -->
+  <section class="banner" id="banner">
+    <div class="banner-track" id="bannerTrack">
+      <div class="banner-slide active slide-1">
+        <h1 class="banner-title">青山远黛，只此青绿</h1>
+        <p class="banner-desc">
+          “层峦山长，云水曲，隐山藏。”自然精华，天地秀气，阴阳、刚柔、寒暑、晦明、星辰，山川的形貌不同，诗人将寥落笔墨染出不可穷尽的景色，将千年前的祥和意境展现在世人的眼前，让江山一卧进诗章中的山川四季。
+        </p>
+      </div>
+      <div class="banner-slide slide-2">
+        <h1 class="banner-title">明月松间照，清泉石上流</h1>
+        <p class="banner-desc">
+          空山新雨后，天气晚来秋。明月松间照，清泉石上流。竹喧归浣女，莲动下渔舟。随意春芳歇，王孙自可留。
+        </p>
+      </div>
+      <div class="banner-slide slide-3">
+        <h1 class="banner-title">但愿人长久，千里共婵娟</h1>
+        <p class="banner-desc">
+          人有悲欢离合，月有阴晴圆缺，此事古难全。但愿人长久，千里共婵娟。一曲水调歌头，道尽人间相思与旷达。
+        </p>
+      </div>
+    </div>
+    <div class="banner-dots" id="bannerDots"></div>
+  </section>
+
+  <!-- ============ 功能图标入口 ============ -->
+  <section class="feature-icons">
+    <div class="feature-item">
+      <div class="feature-circle">
+        <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="10" y="8" width="28" height="32" rx="2"></rect>
+          <line x1="16" y1="16" x2="32" y2="16"></line>
+          <line x1="16" y1="23" x2="32" y2="23"></line>
+          <line x1="16" y1="30" x2="26" y2="30"></line>
+        </svg>
+      </div>
+      <span class="feature-label">演绎</span>
+    </div>
+    <div class="feature-item">
+      <div class="feature-circle">
+        <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="24" cy="24" r="14"></circle>
+          <circle cx="24" cy="24" r="5"></circle>
+        </svg>
+      </div>
+      <span class="feature-label">发现</span>
+    </div>
+    <div class="feature-item">
+      <div class="feature-circle">
+        <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M14 38V14l10-6 10 6v24"></path>
+          <path d="M20 38V26h8v12"></path>
+        </svg>
+      </div>
+      <span class="feature-label">鉴赏</span>
+    </div>
+    <div class="feature-item">
+      <div class="feature-circle">
+        <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 30c4-2 8-2 12 0s8 2 12 0"></path>
+          <path d="M14 22h20"></path>
+          <path d="M18 14h12"></path>
+        </svg>
+      </div>
+      <span class="feature-label">赏析</span>
+    </div>
+    <div class="feature-item">
+      <div class="feature-circle">
+        <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M16 10h16v28H16z"></path>
+          <path d="M20 16h8M20 22h8M20 28h5"></path>
+        </svg>
+      </div>
+      <span class="feature-label">典籍</span>
+    </div>
+  </section>
+
+  <!-- ============ 首页视频区 ============ -->
+  <section class="home-video">
+    <video class="home-video-player"
+           controls playsinline preload="metadata"
+           poster="images/find1.jpg"
+           src="vedios/home.mp4"
+           onerror="var e=this.error;var msg=!e?'文件未找到':(e.code===2?'网络/文件读取失败':(e.code===3?'视频解码中断':(e.code===4?'视频格式不支持，请转成 H.264 编码的 mp4':'加载失败')));this.style.display='none';var f=document.getElementById('home-video-fallback');f.style.display='flex';f.querySelector('.fb-msg').textContent='错误：'+msg+'（vedios/home.mp4）';"></video>
+    <div id="home-video-fallback" class="home-video-empty" style="display:none;">
+      <div>视频区域 · 待嵌入</div>
+      <div class="fb-msg">请将视频放到 vedios/home.mp4</div>
+    </div>
+  </section>
+
+  <!-- ============ 新增：经典篇目速览（表格） ============ -->
+  <section class="section poems-table-section">
+    <div class="section-head reveal">
+      <h2 class="section-title">经典篇目速览</h2>
+      <p class="section-desc">精选历代名篇，一览作者、朝代、体裁与千古名句。</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="poem-table">
+        <thead>
+          <tr>
+            <th>篇目</th>
+            <th>作者</th>
+            <th>朝代</th>
+            <th>体裁</th>
+            <th>名句</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="cell-title">静夜思</td>
+            <td>李白</td>
+            <td>唐</td>
+            <td>五言绝句</td>
+            <td>举头望明月，低头思故乡</td>
+          </tr>
+          <tr>
+            <td class="cell-title">春望</td>
+            <td>杜甫</td>
+            <td>唐</td>
+            <td>五言律诗</td>
+            <td>感时花溅泪，恨别鸟惊心</td>
+          </tr>
+          <tr>
+            <td class="cell-title">登高</td>
+            <td>杜甫</td>
+            <td>唐</td>
+            <td>七言律诗</td>
+            <td>无边落木萧萧下，不尽长江滚滚来</td>
+          </tr>
+          <tr>
+            <td class="cell-title">水调歌头·明月几时有</td>
+            <td>苏轼</td>
+            <td>宋</td>
+            <td>词</td>
+            <td>但愿人长久，千里共婵娟</td>
+          </tr>
+          <tr>
+            <td class="cell-title">声声慢</td>
+            <td>李清照</td>
+            <td>宋</td>
+            <td>词</td>
+            <td>寻寻觅觅，冷冷清清，凄凄惨惨戚戚</td>
+          </tr>
+          <tr>
+            <td class="cell-title">关雎</td>
+            <td>佚名</td>
+            <td>先秦</td>
+            <td>诗经</td>
+            <td>关关雎鸠，在河之洲</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 新增：题材分类（无序列表）与读诗步骤（有序列表） ============ -->
+  <section class="section lists-row">
+    <div class="list-col reveal">
+      <h2 class="section-title">诗词题材</h2>
+      <ul class="theme-list">
+        <li class="theme-item">山水田园 · 描摹自然泉石，抒写闲适心境</li>
+        <li class="theme-item">边塞军旅 · 戍边征战，豪情与乡愁并见</li>
+        <li class="theme-item">怀古咏史 · 凭吊古迹，慨叹兴亡得失</li>
+        <li class="theme-item">送别赠友 · 折柳寄情，道尽离别珍重</li>
+        <li class="theme-item">思乡怀人 · 望月怀乡，遥寄牵挂思念</li>
+        <li class="theme-item">咏物言志 · 托物喻怀，寄托品格理想</li>
+      </ul>
+    </div>
+    <div class="list-col reveal">
+      <h2 class="section-title">读诗五步法</h2>
+      <ol class="step-list">
+        <li class="step-item">诵读原文，读准字音与节奏停顿</li>
+        <li class="step-item">对照注释，疏通字词与句意</li>
+        <li class="step-item">知人论世，了解作者与写作背景</li>
+        <li class="step-item">品味意象，体会诗人情感与意境</li>
+        <li class="step-item">熟读成诵，摘抄名句并加以积累</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 内容卡片区 ============ -->
+  <main class="card-grid">
+    <a href="gallery.html#g-tang" class="card card-tang">
+      <span class="card-title">唐诗</span>
+    </a>
+    <a href="gallery.html#g-song" class="card card-song">
+      <span class="card-title">宋词</span>
+    </a>
+    <a href="gallery.html#g-yuan" class="card card-yuan">
+      <span class="card-title">元曲</span>
+    </a>
+    <a href="gallery.html#g-guwen" class="card card-wenyan">
+      <span class="card-title vertical">文言文</span>
+    </a>
+    <a href="gallery.html" class="card card-dianji">
+      <span class="card-title vertical">典籍</span>
+    </a>
+    <a href="gallery.html" class="card card-poet">
+      <span class="card-title vertical">诗人</span>
+    </a>
+    <a href="gallery.html" class="card card-painting">
+      <span class="card-title">历史名画</span>
+    </a>
+    <a href="gallery.html" class="card card-story">
+      <span class="card-title">历史故事</span>
+    </a>
+  </main>
+
+  <!-- ============ 新增：留言与订阅表单 ============ -->
+  <section class="section message-section">
+    <div class="section-head reveal">
+      <h2 class="section-title">留言与订阅</h2>
+      <p class="section-desc">留下你喜爱的诗词或建议，我们会定期更新篇目与鉴赏内容。</p>
+    </div>
+    <form class="message-form reveal" id="messageForm" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="userName">姓名</label>
+          <input type="text" id="userName" name="userName" placeholder="请输入你的称呼" required />
+        </div>
+        <div class="form-field">
+          <label for="userEmail">邮箱</label>
+          <input type="email" id="userEmail" name="userEmail" placeholder="example@mail.com" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="topicSelect">感兴趣的题材</label>
+          <select id="topicSelect" name="topicSelect">
+            <option value="山水田园">山水田园</option>
+            <option value="边塞军旅">边塞军旅</option>
+            <option value="怀古咏史">怀古咏史</option>
+            <option value="送别赠友">送别赠友</option>
+            <option value="思乡怀人">思乡怀人</option>
+            <option value="咏物言志">咏物言志</option>
+          </select>
+        </div>
+        <fieldset class="form-field form-radio-group">
+          <legend>身份</legend>
+          <label class="radio-inline"><input type="radio" name="gender" value="学生" checked /> 学生</label>
+          <label class="radio-inline"><input type="radio" name="gender" value="教师" /> 教师</label>
+          <label class="radio-inline"><input type="radio" name="gender" value="爱好者" /> 爱好者</label>
+        </fieldset>
+      </div>
+
+      <div class="form-field">
+        <label for="messageText">留言内容</label>
+        <textarea id="messageText" name="messageText" rows="4" placeholder="写下你喜欢的诗词、疑问或建议……"></textarea>
+      </div>
+
+      <div class="form-agree">
+        <label class="checkbox-inline">
+          <input type="checkbox" id="subscribe" name="subscribe" checked />
+          <span>订阅本站诗词更新推送</span>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">提交留言</button>
+        <button type="reset" class="btn btn-ghost">清空重填</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ 新增：关于网站 + 网站宣传片 ============ -->
+  <section class="section about-site" id="aboutSite">
+    <style>
+      /* ===== 关于网站：样式全部内嵌，不依赖 style.css ===== */
+      .about-site {
+        padding: 64px 20px 72px;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(212, 184, 122, .16), transparent 46%),
+          linear-gradient(180deg, #f8f4e4 0%, #fffbf0 100%);
+      }
+      .about-inner {
+        max-width: 1080px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+      .about-text {
+        position: relative;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 30px 34px 30px 46px;
+        background: rgba(255, 251, 240, .92);
+        border: 1px solid #e9dfc7;
+        border-left: 4px solid #d4b87a;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(80, 100, 80, .08);
+        color: #554f42;
+        font-size: 17px;
+        line-height: 2;
+        letter-spacing: .4px;
+        text-align: justify;
+      }
+      .about-text .about-quote {
+        display: block;
+        margin-top: 14px;
+        text-align: right;
+        font-size: 15px;
+        color: #3a594e;
+        letter-spacing: 2px;
+      }
+      .about-video-wrap {
+        width: 100%;
+        position: relative;
+      }
+      .about-video {
+        width: 100%;
+        height: 540px;
+        display: block;
+        object-fit: cover;
+        border-radius: 16px;
+        background: #1f1812;
+        box-shadow: 0 8px 26px rgba(58, 46, 31, .2);
+      }
+      .about-video-empty {
+        width: 100%;
+        height: 540px;
+        border: 2px dashed #d4b87a;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #f6f1e0, #fffbf0);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #6b6355;
+        font-size: 14px;
+        letter-spacing: 2px;
+      }
+      .about-video-empty .fb-msg {
+        font-size: 12.5px;
+        color: #8c8272;
+      }
+      .about-video-cap {
+        margin: 14px 0 0;
+        text-align: center;
+        font-size: 14px;
+        color: #7a7264;
+        letter-spacing: 1.5px;
+      }
+      .about-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 78px;
+        height: 78px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(58, 89, 78, .82);
+        color: #fff;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: opacity .3s ease, transform .3s ease, background .3s ease;
+        backdrop-filter: blur(2px);
+      }
+      .about-play:hover {
+        background: rgba(58, 89, 78, .95);
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+      .about-play svg {
+        margin-left: 4px;
+      }
+      .about-play.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      @media (max-width: 900px) {
+        .about-text { padding: 24px 22px 24px 26px; font-size: 16px; }
+      }
+      @media (max-width: 768px) {
+        .about-site { padding: 48px 24px 56px; }
+        .about-video, .about-video-empty { height: 300px; }
+        .about-play { width: 60px; height: 60px; }
+      }
+    </style>
+
+    <div class="section-head reveal">
+      <h2 class="section-title">关于网站</h2>
+      <p class="section-desc">以诗为舟，溯流千年 —— 「如梦令」的来处与去处。</p>
+    </div>
+
+    <div class="about-inner reveal">
+      <p class="about-text">
+        「如梦令」取意于李清照的同名词作，是一个以古典诗词为核心的文化传播网站。我们希望用当代的版式与交互，把唐诗的气象、宋词的婉约、元曲的率真重新铺展在屏幕之上：从山水田园到边塞军旅，从诗人风采到中华典籍，每一页都可以诵读、可以检索、可以停留。站内的注释、译文与鉴赏均为原创整理，配合名篇速览、题材分类与读诗五步法，帮助初次接触古典诗词的读者由字句入门、渐入意境；也愿你在某个深夜被一句旧诗击中时，这里能成为你与千年之前那位诗人之间最短的一段路。
+        <span class="about-quote">—— 如梦令 · 诗词文化工作室</span>
+      </p>
+
+      <div class="about-video-wrap">
+        <video class="about-video" id="aboutVideo"
+               controls playsinline preload="metadata"
+               poster="images/jieshao.jpg"
+               onerror="var e=this.error;var msg=!e?'文件未找到':(e.code===2?'网络/文件读取失败':(e.code===3?'视频解码中断':(e.code===4?'视频格式不支持，请转成 H.264 编码的 mp4':'加载失败')));this.style.display='none';var f=document.getElementById('about-video-fallback');f.style.display='flex';f.querySelector('.fb-msg').textContent='错误：'+msg+'（vedios/home.mp4）';var p=document.getElementById('aboutPlayBtn');if(p){p.style.display='none';};">
+          <source src="vedios/jie.mp4" type="video/mp4">
+        </video>
+        <button class="about-play" id="aboutPlayBtn" type="button" aria-label="播放网站宣传片">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+        </button>
+        <div id="about-video-fallback" class="about-video-empty" style="display:none;">
+          <div>网站宣传片 · 待嵌入</div>
+          <div class="fb-msg">请将视频放到 vedios/home.mp4</div>
+        </div>
+        <p class="about-video-cap">《如梦令》网站宣传片 · 古典诗词的当代表达</p>
+      </div>
+    </div>
+
+    <script>
+      /* ===== 关于网站：播放按钮与视频联动（内嵌） ===== */
+      (function () {
+        var video = document.getElementById('aboutVideo');
+        var btn = document.getElementById('aboutPlayBtn');
+        if (!video || !btn) return;
+
+        btn.addEventListener('click', function () {
+          if (video.paused) {
+            video.play();
+          } else {
+            video.pause();
+          }
+        });
+
+        video.addEventListener('play', function () {
+          btn.classList.add('is-hidden');
+        });
+        video.addEventListener('pause', function () {
+          btn.classList.remove('is-hidden');
+        });
+        video.addEventListener('ended', function () {
+          btn.classList.remove('is-hidden');
+        });
+      })();
+    </script>
+  </section>
+
+  <!-- ============ 页脚：制作人员 / 联系方式 / 版权声明 ============ -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <section class="footer-col">
+          <h3 class="footer-title">制作人员</h3>
+          <ul class="crew-list">
+            <li class="crew-item">
+              <span class="crew-role">网站策划</span>
+              <span class="crew-name">项目组</span>
+            </li>
+            <li class="crew-item">
+              <span class="crew-role">视觉设计</span>
+              <span class="crew-name">设计组</span>
+            </li>
+            <li class="crew-item">
+              <span class="crew-role">前端开发</span>
+              <span class="crew-name">前端组</span>
+            </li>
+            <li class="crew-item">
+              <span class="crew-role">后端开发</span>
+              <span class="crew-name">后端组</span>
+            </li>
+            <li class="crew-item">
+              <span class="crew-role">诗词审校</span>
+              <span class="crew-name">文化组</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="footer-col">
+          <h3 class="footer-title">联系方式</h3>
+          <ul class="contact-list">
+            <li class="contact-item">
+              <span class="contact-label">邮箱</span>
+              <a href="mailto:rumengling@example.com" class="contact-value" data-copy="rumengling@example.com">rumengling@example.com</a>
+            </li>
+            <li class="contact-item">
+              <span class="contact-label">电话</span>
+              <span class="contact-value">028-0000-0000</span>
+            </li>
+            <li class="contact-item">
+              <span class="contact-label">地址</span>
+              <span class="contact-value">四川省成都市 · 诗词文化工作室</span>
+            </li>
+            <li class="contact-item">
+              <span class="contact-label">合作</span>
+              <span class="contact-value">内容投稿与合作请邮件联系</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="footer-col">
+          <h3 class="footer-title">版权声明</h3>
+          <p class="copyright-text">
+            本站为课程实践作品，所收录古典诗词原文属于公有领域；注释、译文与鉴赏内容版权归本站所有，未经许可不得转载或用于商业用途。
+          </p>
+          <p class="copyright-text">
+            如涉及内容侵权，请通过联系方式告知，我们将在核实后及时处理。
+          </p>
+        </section>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          <span>©</span>
+          <span id="copyrightYear">2026</span>
+          <span>如梦令 · 古典诗词文化网站 版权所有</span>
+        </p>
+        <p class="footer-record">
+          <span>蜀ICP备XXXXXXXX号-X</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到顶部 -->
+  <button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ========== 留言表单校验（内嵌 JS） ========== -->
+  <script>
+    (function () {
+      const form = document.getElementById('messageForm');
+      const toast = document.getElementById('toast');
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('active');
+        setTimeout(function () { toast.classList.remove('active'); }, 2200);
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('userName').value.trim();
+        const email = document.getElementById('userEmail').value.trim();
+        if (!name) {
+          showToast('请填写称呼');
+          return;
+        }
+        if (!/^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$/.test(email)) {
+          showToast('邮箱格式不正确');
+          return;
+        }
+        showToast('留言提交成功！感谢你的反馈');
+        form.reset();
+      });
+      form.addEventListener('reset', function () {
+        setTimeout(function () { showToast('表单已清空'); }, 50);
+      });
+    })();
+  </script>
+
+  <!-- ========== 搜索跳转：点击搜索框 / 提交 → 连接到 search.html ========== -->
+  <script>
+    (function () {
+      var form = document.getElementById('searchForm');
+      var input = document.getElementById('searchInput');
+      if (!form || !input) return;
+
+      function goSearch() {
+        var kw = input.value.trim();
+        window.location.href = 'search.html' + (kw ? '?q=' + encodeURIComponent(kw) : '');
+      }
+
+      /* 点击搜索框直接跳转到搜索结果页（已有输入则带上关键词） */
+      input.addEventListener('click', goSearch);
+      /* 回车 / 点击搜索按钮提交，携带关键词跳转 */
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        goSearch();
+      });
+    })();
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

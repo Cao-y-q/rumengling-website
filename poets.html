@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古代诗人 · 如梦令古典诗词文化</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ 顶部导航区 ============ -->
+  <header class="site-header">
+    <nav class="nav-bar">
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a href="index.html">首页</a></li>
+        <li class="nav-item"><a href="find.html">发现</a></li>
+        <li class="nav-item active"><a href="poets.html">诗人风采</a></li>
+        <li class="nav-item"><a href="classics.html">中华典籍</a></li>
+        <li class="nav-item"><a href="history.html">诗词故事</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="请输入诗词" />
+        <button type="button" class="search-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="brand-logo">如梦令</div>
+    </nav>
+  </header>
+
+  <!-- ============ 人物风华 · 诗人头像区 ============ -->
+  <section class="poet-section">
+    <div class="section-title">
+      <h2>人物风华</h2>
+      <span class="section-sub">Character Charm</span>
+    </div>
+
+    <div class="poet-ring-row">
+      <a href="./libai.html" class="poet-ring">
+        <div class="ring-img ring-libai"></div>
+        <span class="ring-name">李白</span>
+      </a>
+      <a href="./dufu.html" class="poet-ring">
+        <div class="ring-img ring-dufu"></div>
+        <span class="ring-name">杜甫</span>
+      </a>
+      <a href="./wangwei.html" class="poet-ring">
+        <div class="ring-img ring-wangwei"></div>
+        <span class="ring-name">王维</span>
+      </a>
+      <a href="./liqingzhao.html" class="poet-ring">
+        <div class="ring-img ring-liqingzhao"></div>
+        <span class="ring-name">李清照</span>
+      </a>
+    </div>
+
+    <!-- ============ 推荐横幅卡 ============ -->
+    <div class="rec-row">
+      <a href="./liye-shuhuai.html" class="rec-card rec-linquan">
+        <div class="rec-text">
+          <h3>推荐｜林籁泉韵，倾听自然之声</h3>
+          <p>星垂平野阔，月涌大江流。<span class="rec-source">杜甫《旅夜书怀》</span></p>
+        </div>
+      </a>
+
+      <a href="./po-zhenzi.html" class="rec-card rec-jinge">
+        <div class="rec-text">
+          <h3>推荐｜金戈铁马，沙场呼啸往来</h3>
+          <p>醉里挑灯看剑，梦回吹角连营。<span class="rec-source">辛弃疾《破阵子》</span></p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>如梦令 · 传承中华古典诗词文化</p>
+  </footer>
+
+  <script src="script.js"></script>
+ <!-- 联系方式 -->
+                <section class="footer-col">
+                    <h3 class="footer-title">联系方式</h3>
+                    <ul class="contact-list">
+                        <li class="contact-item">
+                            <span class="contact-label">邮箱</span>
+                            <a href="mailto:rumengling@example.com" class="contact-value" data-copy="rumengling@example.com">rumengling@example.com</a>
+                        </li>
+                        <li class="contact-item">
+                            <span class="contact-label">电话</span>
+                            <span class="contact-value">028-0000-0000</span>
+                        </li>
+                        <li class="contact-item">
+                            <span class="contact-label">地址</span>
+                            <span class="contact-value">四川省成都市 · 诗词文化工作室</span>
+                        </li>
+                        <li class="contact-item">
+                            <span class="contact-label">合作</span>
+                            <span class="contact-value">内容投稿与合作请邮件联系</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 版权声明 -->
+                <section class="footer-col">
+                    <h3 class="footer-title">版权声明</h3>
+                    <p class="copyright-text">
+                        本站为课程实践作品，所收录古典诗词原文属于公有领域；注释、译文与鉴赏内容版权归本站所有，未经许可不得转载或用于商业用途。
+                    </p>
+                    <p class="copyright-text">
+                        如涉及内容侵权，请通过联系方式告知，我们将在核实后及时处理。
+                    </p>
+                </section>
+
+            </div>
+
+            <!-- 底部版权条 -->
+            <div class="footer-bottom">
+                <p class="footer-copy">
+                    <span>©</span>
+                    <span id="copyrightYear">2026</span>
+                    <span>如梦令 · 古典诗词文化网站 版权所有</span>
+                </p>
+                <p class="footer-record">
+                    <span>蜀ICP备XXXXXXXX号-X</span>
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 回到顶部 -->
+    <button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+    <!-- 轻提示 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
