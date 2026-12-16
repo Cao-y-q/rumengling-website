@@ -1,0 +1,38 @@
+你是一个前端开发专家，请帮我生成一套完整的中国古典诗词文化宣传网站，主题为"如梦令 · 古典诗词文化"，全站采用宣纸米黄底、墨色文字、描金点缀、青绿辅助的传统国风配色，标题使用宋体/楷体书法字体，页面背景用 CSS 渐变叠加 噪点纹理营造宣纸质感。要求 HTML 结构与样式、脚本相分离（引入独立的 style.css 和 script.js），并为所有代码添加清晰的中文注释。先生成首页 index.html。
+
+首页页头：顶部导航栏包含首页、发现、诗人风采、中华典籍、诗词故事五个超链接，首页项高亮显示；右上角放"如梦令"书法 Logo（楷体、大字号、字距加宽、下描金边）；导航右侧是一个搜索表单（input + submit 按钮，按钮内嵌 SVG 放大镜图标），点击或提交后跳转到 search.html?q=关键词（用 encodeURIComponent 编码）。页尾使用三栏页脚，分别展示制作人员、联系方式（含 邮箱）、版权声明，下方再加一行版权与备案信息。
+
+在首页页头下方生成轮播 Banner：至少三张 slide，分别以青绿山水、水墨松林清泉为背景图，叠加半透明线性渐变遮罩，居中显示大标题（约46px、字距加宽、带文字阴影）与一段诗词描述；底部生成圆点指示器，用 JS 实现自动轮播、点击圆点切换、鼠标悬停暂停、移出继续。
+
+轮播下方生成五个图标展示（演绎、发现、鉴赏、赏析、典籍），每项为圆形描边容器内嵌线性 SVG 图标，hover 时圆形填充描金色、图标上移并加阴影。
+
+功能图标下方生成视频区：使用 video 标签，带 controls、playsinline、preload="metadata"，poster 指向 images 下的封面图，src 指向 vedios/home.mp4；用 onerror 属性区分错误码并显示友好的占位回退提示；样式内嵌在 head 的 style 中，宽度自适应、圆角、阴影，窄屏下调整高度。
+
+生成首页三个新增内容区块：①"经典篇目速览"表格，使用 semantic 的 table/thead/tbody，列为篇目、作者、朝代、体裁、名句，填入6行名篇数据，表头深绿底白字、隔行浅色、行 hover 高亮；②双栏区块用 CSS Grid 分成两列，左列为无序列表"诗词题材"（用 ::before 加圆点符号），右列为有序列表"读诗五步法"（用 CSS counter 计数器生成圆形序号），两列均为卡片样式；③"留言与订阅"表单，包含姓名文本框、邮箱输入框、题材下拉框、身份单选组（用 fieldset + legend）、留言多行文本框、订阅复选框、提交与重置按钮，配合内嵌 JS 做非空与邮箱正则校验，并用 toast 轻提示反馈结果。
+
+生成首页内容卡片网格：用 Grid 布局（5列2行），8 张卡片（唐诗、宋词、元曲、文言文、典籍、诗人、历史名画、历史故事），每张用古画背景图叠加渐变遮罩托住白色标题，文言文/典籍/诗人三张用 writing-mode: vertical-rl 实现竖排文字，部分卡片用 grid-column/grid-row 跨行跨列，hover 时整体上浮并加深阴影。
+
+创建 find.html、poets.html、classics.html、history.html、search.html、gallery.html等 页面，每个页面的页头与页尾框架都与 index.html 完全一致。
+
+在 find.html 发现页生成青绿头图（背景图叠加渐变 + 大标题 + 描述），下方用三列 Grid 生成图文卡片，每张含背景封面、标题、描述和描边标签。
+
+在 poets.html 诗人风采页生成四个圆形诗人头像横排（李白、杜甫、王维、李清照），下方生成两张并排的推荐横幅卡；再生成 libai.html、dufu.html、wangwei.html、liqingzhao.html 四个诗人详情页，包含水墨横幅、左文右像的人物大卡片、三列特色卡片、代表名句引用卡、上一篇/返回/下一篇导航，并实现滚动淡入效果（默认可见，仅当 JS 接管给 body 加类后才先隐藏再淡入，避免本地双击打开空白）。
+
+在 classics.html 中华典籍页生成头图 + 三列典籍卡片；再生成 shiji.html、chuci.html、hanshu.html、sanguozhi.html、zizhi.html 五个典籍详情页，包含 page-title、左图右文的内容卡、quote 引文、essay 段落，以及一个 poem-card 名句卡（带"换一段"和"查看释义"交互）。
+
+在典籍详情页和诗词赏析页实现语音朗读模块：优先使用 Web Speech API（speechSynthesis + SpeechSynthesisUtterance），筛选中文语音，设置 lang/rate/pitch，逐句朗读时对当前诗句加 speaking 高亮类；同时保留 audio 标签作为 mp3 兜底，实现播放/暂停/停止切换与按钮状态样式，audio 播放结束时回到初始状态。
+
+在 history.html 诗词故事页用 Grid 生成六张长方形故事卡片（背景图 + 标签 + 标题 + 简介）；再生成 bing-jian.html、woxin-changdan.html、zhaojun-chusai.html、longcheng-feijiang.html、duiniu-qintan.html、yangguan-sandie.html 六个故事详情页，每张含 dv-hero 头图（时代标签 + 标题 + 诗句）、多个 dv-card 分区（故事概览、故事经过、原文出处、后世启示），每个分区带 SVG 小图标、h2 标题、元信息或引文。
+
+生成 po-zhenzi.html、liye-shuhuai.html 诗词赏析页：顶部视频区，接着背景图诗句区，再用多个 section 分别展示注释、译文、赏析，并提供 audio 朗读控件。
+
+生成 qianli.html、jiangshan.html、qunfeng.html 三张名画页：用 wrap 容器，page-title 标题，多个 card 与 card.reverse 正反交替的图文区（背景图 pic + 文字 txt + quote 引文），窄屏改为单列。
+
+在 search.html 搜索结果页：内嵌一个 POEM_DB 诗词数据库数组（含标题、作者、朝代、体裁、名句、正文、标签、注释字段）；用 getQueryParam 读取 URL 中的 q 参数，用 filter 对标题/作者/朝代/体裁/名句/正文/标签做不区分大小写的模糊匹配，用 escapeHtml 防 XSS，动态生成结果卡片列表；无结果时显示空状态；实现导航按 location.pathname 自动高亮当前页；实现回到顶部按钮，滚动超过 300px 显示，点击用 window.scrollTo 的 smooth 平滑滚动。
+
+CSS 技术要求：使用 :root CSS 变量统一管理配色；大量运用 Flex 与 Grid 布局、hover 微交互、transition 过渡、@keyframes 动画、::before/::after 伪元素、counter 计数器、writing-mode 竖排、object-fit: cover、text-shadow 与 box-shadow、position: sticky/fixed、backdrop-filter 毛玻璃；编写多档 @media 响应式断点（900px/768px/640px），窄屏下网格降列、导航换行、字号缩小、头图变矮。
+
+JS 技术要求：用 IIFE 立即执行函数封装避免全局污染；用 setInterval 实现轮播并绑定 mouseenter/mouseleave 暂停恢复；用 DOMContentLoaded 初始化；熟练使用 addEventListener、classList 增删切换、数组 filter/map、URLSearchParams 或正则解析参数、scroll 事件（passive: true）与 smooth 滚动；用正则做邮箱校验；所有交互均做空值判断保证脚本健壮。
+
+最终确保整套页面风格统一、布局和谐、响应式适配良好，页头页尾复用一致，代码分层清晰（结构、样式、脚本分离），注释完整。
+</long_text_quote>
